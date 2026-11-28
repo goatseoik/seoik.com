@@ -2652,7 +2652,12 @@ Object.keys(window.SEOIK_EXAM2 || {}).forEach(sid=> attachExamPaper(FINAL_SUBJEC
 }
 /* 시험별 묶음: final = 메인(지금 대비 중인 시험), mid = 지난 시험 · 왼쪽 메뉴 상단에서 선택 */
 const TERMS = {
-  final: { key:"final", label:"2학기 2차고사", subjects: FINAL_SUBJECTS, schedule: [] },
+  final: { key:"final", label:"2학기 2차고사", subjects: FINAL_SUBJECTS, schedule: [
+    { date:"2026-11-30", items:[ {p:1, enter:"08:50", t:"09:00~09:50", name:"공통국어2", sid:"kr_f"}, {p:3, enter:"11:10", t:"11:20~12:10", name:"공통영어2", sid:"en_f"} ] },
+    { date:"2026-12-01", items:[ {p:1, enter:"08:50", t:"09:00~09:50", name:"공통수학2", sid:"math2"}, {p:3, enter:"11:10", t:"11:20~12:10", name:"한국사2", sid:"kh_f"} ] },
+    { date:"2026-12-02", items:[ {p:1, enter:"08:50", t:"09:00~09:50", name:"기술가정"}, {p:3, enter:"11:10", t:"11:20~12:10", name:"통합사회2", sid:"is_f"} ] },
+    { date:"2026-12-03", items:[ {p:3, enter:"11:10", t:"11:20~12:10", name:"통합과학2", sid:"sci_f"} ] }
+  ] },
   mid:   { key:"mid",   label:"2학기 1차고사", subjects: MID_SUBJECTS,   schedule: [] }
 };
 const ALL_SUBJECTS = FINAL_SUBJECTS.concat(MID_SUBJECTS);
@@ -4272,8 +4277,8 @@ function renderTimetable(){
     return '<div class="tt-row'+(s?' go':'')+'" '+(s?'data-sid="'+s.id+'" role="button" tabindex="0"':'')+'>'+
       '<div class="tt-p"><b>'+it.p+'교시</b><small>입실 '+it.enter+'</small></div>'+
       '<div class="tt-m"><b>'+escapeHtml(it.name)+'</b><small>'+it.t+(s ? ' · 세트 '+done+'/'+s.quiz.length : ' · 서익닷컴 문제 없음')+'</small></div>'+
-      (s ? '<span class="tt-go">문제 풀기 ›</span>' : '<span class="tt-none">자습</span>')+'</div>';
-  }).join("") + '<p class="tt-foot">1학년은 나머지 교시 자습 · 3교시 후 하교</p>';
+      (s ? '<span class="tt-go">문제 풀기 ›</span>' : '<span class="tt-none">시험</span>')+'</div>';
+  }).join("") + '<p class="tt-foot">1학년은 2교시(10:10~11:00)는 자습' + (day.items.some(i=>i.p===1) ? '' : ' · 이날은 1교시도 자습') + ' · 3교시 후 하교</p>';
   list.querySelectorAll(".tt-row.go").forEach(r=> r.onclick = ()=>{ studySubjectId = r.dataset.sid; studyUnitIdx = 0; goTab("study"); window.scrollTo(0,0); });
 }
 let liveTimer = null, liveIdx = 0;
