@@ -1611,6 +1611,19 @@ body.in-memo .bottomnav, body.in-memo .term-bar, body.in-memo #zbFloat, body.in-
   .st-bar i{ display:block; height:9px; border-radius:5px; background:var(--blue); }
   .st-bar span:last-child{ text-align:right; color:var(--ink-soft); font-variant-numeric:tabular-nums; }
   .st-rank{ font-size:12px; color:var(--ink-faint); margin-right:6px; }
+  .dev-badge{ display:inline-block; padding:1px 7px; border-radius:99px; background:var(--navy); color:#fff; font-size:11px; font-weight:800; letter-spacing:.02em; vertical-align:1px; }
+  .bp-rc{ font-size:12px; font-weight:700; color:var(--blue); white-space:nowrap; }
+  .bd-replies{ margin-top:18px; border-top:1px solid var(--border); padding-top:12px; }
+  .br-head{ font-size:13.5px; font-weight:700; color:var(--ink-soft); margin-bottom:8px; }
+  .br-item{ background:var(--bg); border:1px solid var(--line-soft); border-radius:12px; padding:9px 12px; margin-bottom:7px; }
+  .br-item.dev{ border-color:var(--navy); background:var(--blue-soft); }
+  .br-meta{ font-size:12px; color:var(--ink-faint); margin-bottom:3px; display:flex; align-items:center; gap:4px; }
+  .br-text{ font-size:14.5px; white-space:pre-wrap; word-break:break-word; color:var(--ink); }
+  .br-del{ margin-left:auto; border:0; background:none; color:var(--ink-faint); font-size:12px; cursor:pointer; }
+  .br-write{ display:flex; gap:8px; margin-top:10px; }
+  .br-write textarea{ flex:1; min-height:44px; max-height:140px; resize:vertical; border:1px solid var(--border); border-radius:12px; padding:10px 12px; font:15px var(--sans); background:var(--card); color:var(--ink); }
+  .br-write button{ border:0; border-radius:12px; background:var(--blue); color:#fff; font:700 14px var(--sans); padding:0 16px; cursor:pointer; }
+  .br-write button:disabled{ opacity:.6; }
   .my-tools button b{ font-size:19px; line-height:1; }
   .my-tools button:active{ background:var(--bg); }
   .wk-head p b{ color:var(--ink); }
@@ -5750,6 +5763,28 @@ const fsStr = v => ({stringValue:String(v==null?"":v)});
 function fromDoc(d){ const f = d.fields||{}; const g = k => f[k] ? (f[k].stringValue!==undefined ? f[k].stringValue : +f[k].integerValue) : "";
   return { id:d.name.split("/").pop(), cat:g("cat"), title:g("title"), content:g("content"), ts:+g("ts")||0, uid:g("uid"), author:g("author"), shared:true }; }
 let boardLoaded = false, boardLoadErr = "";
+/* ---------- 답장: posts 컬렉션에 id "rp_<원글id>_<시간>" 으로 저장 (원글 id는 문서 id로 찾음) ---------- */
+let REPLIES = [];
+const DEV_ID = "ik1212";
+function whoName(id){ return id === DEV_ID ? "개발자" : String(id || ""); }
+function whoHTML(id){ return id === DEV_ID ? '<span class="dev-badge">개발자</span>' : escapeHtml(String(id || "")); }
+function repliesOf(pid){ return REPLIES.filter(r=> r.id.startsWith("rp_" + pid + "_")); }
+async function sendReply(p, text){
+  const A = window.__seoikAcc, a = A && A.acc();
+  if(!a){ alert("답장은 로그인해야 쓸 수 있어요. 마이 탭에서 로그인해 주세요."); if(A && A.login){ goTab("my"); setTimeout(A.login, 200); } return false; }
+  const tok = await A.idToken(), id = "rp_" + p.id + "_" + Date.now();
+  const body = { fields:{ cat:fsStr("답장"), title:fsStr("↳ " + String(p.title || "").slice(0, 60)), content:fsStr(text), ts:{integerValue:String(Date.now())}, uid:fsStr(a.uid), author:fsStr(a.id) } };
+  const r = await fetch(postsUrl(id), { method:"PATCH", headers:{ "Content-Type":"application/json", Authorization:"Bearer "+tok }, body:JSON.stringify(body) });
+  if(!r.ok){ const j = await r.json().catch(()=>({})); throw new Error((j.error&&j.error.status)||"ERR"); }
+  REPLIES.push(Object.assign(fromDoc({ name:id, fields:body.fields }), { id }));
+  return true;
+}
+async function deleteReply(rid){
+  const A = window.__seoikAcc, tok = await A.idToken();
+  const r = await fetch(postsUrl(rid), { method:"DELETE", headers:{ Authorization:"Bearer "+tok } });
+  if(!r.ok) throw new Error("ERR");
+  REPLIES = REPLIES.filter(x=> x.id !== rid);
+}
 /* ---------- 지정한 사람만 보는 글 (shared_notes / shared_pages) ---------- */
 let MEM_POSTS = [];
 const fsBase = ()=> "https://firestore.googleapis.com/v1/projects/"+((window.__seoikAcc||{}).projectId||"seoik-9ac41")+"/databases/(default)/documents";
@@ -5977,7 +6012,9 @@ async function fetchSharedPosts(){
     const r = await fetch(postsUrl()+"?pageSize=300");
     const j = await r.json().catch(()=>({}));
     if(!r.ok){ boardLoadErr = (j.error && j.error.status) || "ERR"; return; }
-    SHARED_POSTS = (j.documents||[]).map(fromDoc).sort((a,b)=>b.ts-a.ts); boardLoadErr = ""; boardLoaded = true;
+    const all = (j.documents||[]).map(fromDoc);
+    REPLIES = all.filter(p=> p.id.startsWith("rp_")).sort((a,b)=>a.ts-b.ts);
+    SHARED_POSTS = all.filter(p=> !p.id.startsWith("rp_")).sort((a,b)=>b.ts-a.ts); boardLoadErr = ""; boardLoaded = true;
   }catch(e){ boardLoadErr = "NETWORK"; }
 }
 async function fsPublish(nextShared){
@@ -6131,8 +6168,8 @@ function renderBoard(){
     const card = document.createElement("div");
     card.className = "board-post";
     card.innerHTML =
-      '<div class="bp-top"><span class="bp-cat">'+escapeHtml(p.cat)+'</span><span class="bp-vis '+(p.shared?'pub':'priv')+'">'+(p.mem?'지정 공개':p.shared?'공개':'나만 보기')+'</span><span class="bp-date">'+fmtDate(p.ts)+'</span></div>' +
-      '<div class="bp-title">'+escapeHtml(p.title)+'</div>' +
+      '<div class="bp-top"><span class="bp-cat">'+escapeHtml(p.cat)+'</span><span class="bp-vis '+(p.shared?'pub':'priv')+'">'+(p.mem?'지정 공개':p.shared?'공개':'나만 보기')+'</span><span class="bp-date">'+(p.author ? whoHTML(p.author)+' · ' : '')+fmtDate(p.ts)+'</span></div>' +
+      '<div class="bp-title">'+escapeHtml(p.title)+(p.shared && !p.mem && repliesOf(p.id).length ? ' <span class="bp-rc">💬 '+repliesOf(p.id).length+'</span>' : '')+'</div>' +
       '<div class="bp-preview">'+escapeHtml(p.content)+'</div>';
     card.addEventListener("click", ()=> renderBoardDetail(p.id));
     listEl.appendChild(card);
@@ -6235,15 +6272,17 @@ function renderBoardDetail(id){
     '<div class="board-detail">' +
       '<div class="bd-top"><span class="bp-cat">'+escapeHtml(p.cat)+'</span><span class="bp-vis '+(p.shared?'pub':'priv')+'">'+(p.mem?'지정 공개':p.shared?'공개':'나만 보기')+'</span><span class="bp-date">'+fmtDate(p.ts)+'</span></div>' +
       '<div class="bd-title">'+escapeHtml(p.title)+'</div>' +
-      (p.author ? '<div class="bp-date" style="margin:-8px 0 12px">작성자 '+escapeHtml(p.author)+(p.mem ? ' · 볼 수 있는 사람: '+escapeHtml((p.members||[]).join(", ")) : '')+'</div>' : '') +
+      (p.author ? '<div class="bp-date" style="margin:-8px 0 12px">작성자 '+whoHTML(p.author)+(p.mem ? ' · 볼 수 있는 사람: '+escapeHtml((p.members||[]).join(", ")) : '')+'</div>' : '') +
       '<div class="bd-content">'+escapeHtml(p.content)+'</div>' +
       (p.mem && p.pages ? '<div class="bd-pages" id="bdPages" style="display:grid;gap:10px;margin-top:14px">'+Array.from({length:p.pages},(_,i)=>'<div data-pg="'+i+'"><div class="bp-date">'+(i+1)+'쪽 불러오는 중…</div></div>').join("")+'</div>' : '') +
+      (p.shared && !p.mem && FS_BOARD ? '<div class="bd-replies" id="bdReplies"></div>' : '') +
       '<div class="bd-actions">' +
         '<button class="bd-back" id="bdBack">‹ 목록으로</button>' +
         (canModify ? '<button class="bd-back" id="bdEdit">수정하기</button><button class="bd-delete" id="bdDelete">삭제하기</button>' : '') +
       '</div>' +
     '</div>';
   document.getElementById("bdBack").addEventListener("click", renderBoard);
+  if(p.shared && !p.mem && FS_BOARD) renderReplies(p);
   if(p.mem && p.pages) memLoadPages(p, document.getElementById("bdPages")).catch(()=>{});
   if(p.mem && canModify){ const eb = document.getElementById("bdEdit"); if(eb) eb.remove(); }
   if(!canModify) return;
@@ -6255,6 +6294,23 @@ function renderBoardDetail(id){
     saveLocalPosts(loadLocalPosts().filter(x=>x.id!==id));
     renderBoard();
   });
+}
+
+function renderReplies(p){
+  const box = document.getElementById("bdReplies"); if(!box) return;
+  const me = window.__seoikAcc && window.__seoikAcc.acc(), list = repliesOf(p.id);
+  box.innerHTML = '<div class="br-head">답장 <b>'+list.length+'</b></div>' +
+    list.map(r=> '<div class="br-item'+(r.author===DEV_ID?' dev':'')+'"><div class="br-meta">'+whoHTML(r.author)+' · '+fmtDate(r.ts)+
+      (me && me.uid===r.uid ? ' <button type="button" class="br-del" data-rdel="'+r.id+'">삭제</button>' : '')+'</div><div class="br-text">'+escapeHtml(r.content)+'</div></div>').join("") +
+    '<div class="br-write"><textarea id="brText" maxlength="1000" placeholder="'+(me ? (me.id===DEV_ID ? '개발자로 답장 달기' : '답장 달기') : '로그인하면 답장을 달 수 있어요')+'"></textarea><button type="button" id="brSend">등록</button></div>';
+  box.querySelectorAll("[data-rdel]").forEach(b=> b.onclick = async ()=>{ if(!confirm("이 답장을 지울까요?")) return; try{ await deleteReply(b.dataset.rdel); renderReplies(p); }catch(e){ alert("지우지 못했어요."); } });
+  const send = document.getElementById("brSend");
+  send.onclick = async ()=>{
+    const ta = document.getElementById("brText"), t = ta.value.trim(); if(!t) { ta.focus(); return; }
+    send.disabled = true; send.textContent = "올리는 중";
+    try{ if(await sendReply(p, t)) renderReplies(p); }
+    catch(e){ const m = String(e && e.message || e); alert(m.includes("PERMISSION") ? "답장을 올릴 권한이 없어요. 다시 로그인해 보세요." : m.includes("fetch") ? "인터넷 연결을 확인해 주세요." : "올리지 못했어요 ("+m+")"); send.disabled = false; send.textContent = "등록"; }
+  };
 }
 
 document.getElementById("boardFab").addEventListener("click", ()=> renderBoardWrite(null));
