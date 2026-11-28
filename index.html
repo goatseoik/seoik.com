@@ -1611,6 +1611,28 @@ body.in-memo .bottomnav, body.in-memo .term-bar, body.in-memo #zbFloat, body.in-
   .st-bar i{ display:block; height:9px; border-radius:5px; background:var(--blue); }
   .st-bar span:last-child{ text-align:right; color:var(--ink-soft); font-variant-numeric:tabular-nums; }
   .st-rank{ font-size:12px; color:var(--ink-faint); margin-right:6px; }
+  .ag-entry{ display:flex; align-items:center; gap:12px; width:calc(100% - 32px); margin:10px 16px 0; padding:14px; border:1px solid var(--border); border-radius:14px; background:var(--card); color:var(--ink); text-align:left; cursor:pointer; font:inherit; }
+  .ag-entry b{ font-size:24px; } .ag-entry span{ flex:1; display:flex; flex-direction:column; gap:2px; } .ag-entry strong{ font-size:15px; } .ag-entry small{ font-size:12px; color:var(--ink-soft); line-height:1.4; } .ag-entry i{ font-style:normal; font-size:22px; color:var(--ink-faint); }
+  .ag-wrap{ padding:12px 16px 60px; }
+  .ag-card{ background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:12px; }
+  .ag-card h4{ margin:0 0 10px; font-size:15px; }
+  .ag-drop{ display:block; border:2px dashed var(--border); border-radius:12px; padding:18px 12px; text-align:center; color:var(--ink-soft); font-size:13.5px; cursor:pointer; line-height:1.6; }
+  .ag-drop b{ display:block; color:var(--ink); font-size:15px; margin-bottom:2px; }
+  .ag-files{ margin:8px 0 0; padding:0; list-style:none; font-size:13px; color:var(--ink-soft); } .ag-files li{ padding:3px 0; }
+  .ag-row{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-top:10px; font-size:13px; }
+  .ag-row > span{ width:52px; color:var(--ink-soft); font-weight:700; }
+  .ag-row select, .ag-row input[type=text]{ flex:1; min-width:0; border:1px solid var(--border); border-radius:10px; padding:9px 10px; font:14px var(--sans); background:var(--card); color:var(--ink); }
+  .ag-pill{ border:1px solid var(--border); background:var(--card); color:var(--ink); border-radius:99px; padding:7px 13px; font:600 13px var(--sans); cursor:pointer; }
+  .ag-pill.on{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .ag-go{ width:100%; margin-top:14px; border:0; border-radius:12px; background:var(--blue); color:#fff; font:800 16px var(--sans); padding:14px; cursor:pointer; }
+  .ag-go:disabled{ opacity:.55; }
+  .ag-msg{ font-size:13px; color:var(--ink-soft); margin-top:8px; line-height:1.6; white-space:pre-wrap; } .ag-msg.err{ color:var(--red); }
+  .ag-set{ display:flex; align-items:center; gap:10px; padding:11px 0; border-top:1px solid var(--line-soft); }
+  .ag-set:first-of-type{ border-top:0; }
+  .ag-set .ag-info{ flex:1; min-width:0; } .ag-set .ag-t{ font-weight:700; font-size:14.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .ag-set .ag-m{ font-size:12px; color:var(--ink-faint); }
+  .ag-set button{ border:0; border-radius:10px; padding:8px 12px; font:700 13px var(--sans); cursor:pointer; background:var(--blue); color:#fff; }
+  .ag-set button.ghost{ background:none; color:var(--ink-faint); padding:8px 6px; }
+  .ag-badge{ display:inline-block; font-size:11px; font-weight:800; color:var(--blue); background:var(--blue-soft); border-radius:6px; padding:1px 6px; margin-right:4px; }
   .dev-badge{ display:inline-block; padding:1px 7px; border-radius:99px; background:var(--navy); color:#fff; font-size:11px; font-weight:800; letter-spacing:.02em; vertical-align:1px; }
   .bp-rc{ font-size:12px; font-weight:700; color:var(--blue); white-space:nowrap; }
   .bd-replies{ margin-top:18px; border-top:1px solid var(--border); padding-top:12px; }
@@ -1968,6 +1990,7 @@ body.in-memo .bottomnav, body.in-memo .term-bar, body.in-memo #zbFloat, body.in-
       <div class="right"><button class="icon-btn" data-go-home aria-label="홈으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg></button></div>
     </div>
     <div class="my-tools"><button type="button" data-go-tab="weak"><b>📊</b><span>약점 분석</span></button><button type="button" data-go-tab="cram"><b>⚡</b><span>벼락치기</span></button><button type="button" data-go-tab="reports"><b>🚩</b><span id="myRepLabel">내 오류 신고</span></button><button type="button" data-go-tab="studytime"><b>⏱</b><span id="myStLabel">내 학습 시간</span></button></div>
+    <button type="button" class="ag-entry" data-go-tab="aigen"><b>📄</b><span><strong>내 파일로 문제 만들기</strong><small>학습지 PDF·교과서 사진을 올리면 AI가 5지선다 문제를 바로 만들어요</small></span><i>›</i></button>
     <div class="my-stat-row" id="myStatRow"></div>
     <div class="section-label">단원별 진행률</div>
     <div id="myUnitList"></div>
@@ -1990,6 +2013,14 @@ body.in-memo .bottomnav, body.in-memo .term-bar, body.in-memo #zbFloat, body.in-
       <div class="right"><button class="icon-btn" data-go-home aria-label="홈으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg></button></div>
     </div>
     <div id="cramBody"></div>
+  </div>
+
+  <!-- ============ 파일로 문제 만들기 ============ -->
+  <div data-view="aigen">
+    <div class="topbar">
+      <div class="left"><button class="icon-btn" data-go-home aria-label="홈으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="title">내 파일로 문제 만들기</span></div>
+    </div>
+    <div id="agBody" class="ag-wrap"></div>
   </div>
 
   <!-- ============ 학습 시간 ============ -->
@@ -2733,7 +2764,7 @@ let quizReturnTab = "home";
 let quizMode = "set";        // set | wrong | mock
 let quizItems = [];          // [{sid,set,q}]
 let mockState = null;        // {answers:[{order,picked}], endAt, timerId, sid}
-function subjById(id){ return ALL_SUBJECTS.find(s=>s.id===id); }
+function subjById(id){ return ALL_SUBJECTS.find(s=>s.id===id) || (window.__seoikAiSubj && window.__seoikAiSubj[id]); }
 window.__seoikData = ()=>({subjects: ALL_SUBJECTS, notes: SUBJECT_NOTES}); window.__seoikOpenNotes = (id,i)=>openNotes(id,i); window.__seoikGoTab = n=>goTab(n); window.__seoikSubjById = subjById; window.__seoikRerender = ()=>{ try{ renderStudy(); }catch(e){} try{ renderHome(); }catch(e){} };
 function curItem(){ return quizItems[quizQ]; }
 function curQData(){ const it = curItem(); return subjById(it.sid).quiz[it.set][it.q]; }
@@ -2772,6 +2803,7 @@ function goTab(name){
   else if(name==="cram") renderCram();
   else if(name==="reports") renderReports();
   else if(name==="studytime") renderStudyTime();
+  else if(name==="aigen") renderAiGen();
   showView(name);
 }
 document.querySelectorAll(".bottomnav button").forEach(b=>{
@@ -3597,6 +3629,14 @@ function showWeakResult(){
   document.getElementById("quizArea").style.display = "none";
   const ra = document.getElementById("resultArea"); ra.style.display = "block";
   const n = quizN(), pct = Math.round(quizScore/n*100);
+  if(quizMode === "check" && quizReturnTab === "aigen"){
+    ra.innerHTML = '<div class="result"><div class="score-line">' + escapeHtml(document.getElementById("quizSetTitle").textContent) + ' · ' + n + '문제</div>'+
+      '<div class="score"><b>' + pct + '</b><span>점</span></div><h2>' + quizScore + '문제 맞혔어요</h2><p class="msg">AI가 만든 문제라 정답이 이상하면 🚩 신고나 게시판으로 알려 주세요.</p>'+
+      '<div class="row"><button class="btn" id="agAgainBtn">다시 풀기</button><button class="btn ghost" id="wkBackBtn">문제 만들기로</button></div></div>';
+    document.getElementById("wkBackBtn").onclick = ()=> goTab("aigen");
+    const sid = quizItems[0].sid; document.getElementById("agAgainBtn").onclick = ()=> agPlay(sid.slice(3));
+    return;
+  }
   if(quizMode === "check"){
     ra.innerHTML = '<div class="result"><div class="score-line">신고된 문제 확인</div><h2>정답과 해설을 확인했어요</h2>'+
       '<div class="row"><button class="btn" id="wkBackBtn">신고함으로</button></div></div>';
@@ -5041,6 +5081,7 @@ function sheetInfo(){
     const xp = examPaperAt(quizSubject, quizSet); if(xp){ range = "작년(2025) 2학기 지필 2회고사 형식"; kind = "예상 시험지 " + xp.label; subjName = xp.name || quizSubject.name; }
   } else if(quizMode === "mock"){ range = "전 범위"; kind = "실전 모의고사"; }
   else if(quizMode === "weak"){ range = (weakCtx && weakCtx.name) || "약점 단원"; kind = "약점 공략"; }
+  else if(quizMode === "check" && quizReturnTab === "aigen"){ range = "AI가 내 파일로 만든 문제"; kind = "AI 문제"; }
   else if(quizMode === "check"){ range = "신고된 문제"; kind = "문제 확인"; }
   else { subjName = "오답노트"; range = "틀렸던 문제"; kind = "오답 다시 풀기"; }
   return { title, subjName, range, kind };
@@ -5926,6 +5967,147 @@ async function renderStudyTime(){
 }
 function refreshStLabel(){ const el = document.getElementById("myStLabel"); if(!el) return; const a = stAcc(); el.textContent = a && a.id === REPORT_ADMIN ? "아이디별 시간" : "내 학습 시간"; }
 setTimeout(refreshStLabel, 500); setInterval(refreshStLabel, 5000);
+
+/* ================= 내 파일로 문제 만들기 (AI) =================
+   PDF·사진·글 파일 → (PDF는 글자를 뽑고, 글자가 없는 스캔본·사진은 이미지로) → AI 서버(mode:"gen")가 5지선다 JSON 생성
+   → 이 기기에 저장 + 로그인돼 있으면 shared_notes/ag_<uid>_<시각> 에 올림 (볼 수 있는 사람: 만든 사람 + 관리자 ik1212)
+   풀 때는 가상 과목 "ag_<세트id>" 로 만들어 '확인(check)' 모드로 연다 → 진도·오답·통계 기록과 섞이지 않는다 */
+const AG_URL = "https://seoik-ai.k61110.workers.dev", AG_KEY = "seoik_aigen_v1", AG_CAT = "AI문제";
+window.__seoikAiSubj = {};
+let agFiles = [], agOpt = { subj:"", count:10, level:"basic", focus:"" }, agBusy = false, agMsg = "", agErr = false, agServer = null;
+function agLoad(){ try{ return JSON.parse(localStorage.getItem(AG_KEY) || "[]") || []; }catch(e){ return []; } }
+function agSave(list){ try{ localStorage.setItem(AG_KEY, JSON.stringify(list.slice(0, 60))); }catch(e){ pdfToast("기기 저장 공간이 부족해서 일부 세트를 못 저장했어요"); } }
+function agAll(){ const m = new Map(); agLoad().forEach(x=> m.set(x.id, x)); (agServer || []).forEach(x=>{ if(!m.has(x.id)) m.set(x.id, x); }); return [...m.values()].sort((a,b)=> b.ts - a.ts); }
+function agToQuiz(set){
+  return set.qs.map(x=>{
+    const pass = x.passage ? '<div class="mat-wrap"><div class="mat-label">자료</div><div class="mat-box">' + escapeHtml(String(x.passage)).replace(/\n/g,"<br>") + '</div></div>' : "";
+    return { q: escapeHtml(String(x.q)) + pass, choices: x.choices.map(c=> escapeHtml(String(c))), correct: (+x.answer) - 1, explain: String(x.explain || ""), source: "AI가 만든 문제 · " + set.title };
+  });
+}
+function agPlay(id){
+  const set = agAll().find(x=> x.id === id); if(!set){ alert("세트를 찾을 수 없어요."); return; }
+  const sid = "ag_" + id;
+  window.__seoikAiSubj[sid] = { id:sid, name: set.subj || "AI 문제", quiz:[agToQuiz(set)], titles:[set.title], units:[], topics:{} };
+  startCustomQuiz("check", set.qs.map((_, i)=> ({ sid, set:0, q:i })), set.title, "AI 문제 · " + (set.subj || "기타") + (set.author ? " · " + whoName(set.author) : ""), "aigen");
+}
+async function agFetchServer(){
+  try{ await fetchMemPosts(); }catch(e){}
+  agServer = MEM_POSTS.filter(p=> p.cat === AG_CAT).map(p=>{ let c = {}; try{ c = JSON.parse(p.content || "{}") || {}; }catch(e){} return Object.assign({ id:p.id.replace(/^ag_/, ""), ts:p.ts, author:p.author, uid:p.uid, server:true }, c); }).filter(x=> Array.isArray(x.qs) && x.qs.length);
+}
+async function agUpload(set){
+  const A = window.__seoikAcc, a = A && A.acc(); if(!a) return false;
+  try{
+    const tok = await A.idToken();
+    const fields = { cat:fsStr(AG_CAT), title:fsStr(set.title), content:fsStr(JSON.stringify({ title:set.title, subj:set.subj, level:set.level, files:set.files, qs:set.qs })), ts:{ integerValue:String(set.ts) },
+      uid:fsStr(a.uid), author:fsStr(a.id), pages:{ integerValue:"0" }, members:{ arrayValue:{ values: [...new Set([a.id, REPORT_ADMIN])].map(x=> ({ stringValue: x + MAILDOM })) } } };
+    const r = await fetch(fsBase() + "/shared_notes/ag_" + set.id, { method:"PATCH", headers:{ "Content-Type":"application/json", Authorization:"Bearer " + tok }, body: JSON.stringify({ fields }) });
+    return r.ok;
+  }catch(e){ return false; }
+}
+/* ---- 파일 읽기 ---- */
+function agFileToB64(url){ return url.split(",")[1]; }
+function agImgToJpeg(file){
+  return new Promise((ok, no)=>{ const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = ()=>{ const k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement("canvas"); c.width = img.width*k|0; c.height = img.height*k|0;
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); ok(canvasToSmallJpeg(c)); };
+    img.onerror = ()=>{ URL.revokeObjectURL(u); no(new Error("사진을 열 수 없어요: " + file.name)); }; img.src = u; });
+}
+async function agReadPdf(file, out){
+  const lib = await loadPdfJs(), pdf = await lib.getDocument({ data: await file.arrayBuffer() }).promise;
+  let text = "";
+  for(let i = 1; i <= pdf.numPages; i++){ const pg = await pdf.getPage(i), tc = await pg.getTextContent(); text += "\n[" + file.name + " " + i + "쪽]\n" + tc.items.map(t=> t.str + (t.hasEOL ? "\n" : " ")).join(""); agStatus("PDF 읽는 중… " + i + "/" + pdf.numPages + "쪽"); }
+  if(text.replace(/\s|\[[^\]]*\]/g, "").length > 80 * pdf.numPages){ out.text += text; return; }
+  /* 글자가 거의 없으면 스캔본 → 쪽을 사진으로 */
+  for(let i = 1; i <= Math.min(pdf.numPages, 12 - out.images.length); i++){
+    const pg = await pdf.getPage(i), vp0 = pg.getViewport({ scale:1 }), vp = pg.getViewport({ scale: Math.min(2, 1400 / vp0.width) });
+    const c = document.createElement("canvas"); c.width = vp.width; c.height = vp.height;
+    await pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+    out.images.push({ mime:"image/jpeg", data: agFileToB64(canvasToSmallJpeg(c)) }); agStatus("스캔 PDF를 사진으로 바꾸는 중… " + i + "쪽");
+  }
+}
+async function agMaterial(){
+  const out = { text:"", images:[] };
+  for(const f of agFiles){
+    const name = f.name.toLowerCase();
+    if(f.type === "application/pdf" || name.endsWith(".pdf")) await agReadPdf(f, out);
+    else if(f.type.startsWith("image/")){ if(out.images.length < 12) out.images.push({ mime:"image/jpeg", data: agFileToB64(await agImgToJpeg(f)) }); }
+    else if(/\.(txt|md|csv|html?)$/.test(name) || f.type.startsWith("text/")) out.text += "\n[" + f.name + "]\n" + (await f.text());
+    else throw new Error(f.name + " 은(는) 읽을 수 없는 형식이에요. PDF·사진·txt로 올려 주세요. (한글·워드 파일은 PDF로 저장해서 올리면 돼요)");
+  }
+  out.text = out.text.trim();
+  if(!out.text && !out.images.length) throw new Error("파일에서 내용을 찾지 못했어요.");
+  return out;
+}
+function agStatus(t, err){ agMsg = t; agErr = !!err; const el = document.getElementById("agMsg"); if(el){ el.textContent = t; el.classList.toggle("err", !!err); } }
+async function agGenerate(){
+  if(agBusy) return;
+  if(!agFiles.length){ agStatus("먼저 파일을 올려 주세요.", true); return; }
+  agBusy = true; renderAiGen();
+  try{
+    agStatus("파일 읽는 중…");
+    const mat = await agMaterial(), total = agOpt.count, qs = [];
+    let tries = 0;
+    while(qs.length < total && tries < Math.ceil(total / 10) + 2){
+      tries++;
+      const n = Math.min(10, total - qs.length);
+      agStatus("AI가 문제 만드는 중… (" + qs.length + "/" + total + ")\n30초~1분쯤 걸려요. 화면을 끄지 말아 주세요.");
+      const r = await fetch(AG_URL, { method:"POST", headers:{ "Content-Type":"application/json" },
+        body: JSON.stringify({ mode:"gen", subject: agOpt.subj || "기타", count:n, level:agOpt.level, focus:agOpt.focus, text: mat.text, images: mat.images, avoid: qs.map(x=> x.q) }) });
+      const j = await r.json().catch(()=> ({}));
+      if(!j.gen) throw new Error("AI 서버가 아직 문제 만들기 기능으로 업데이트되지 않았어요. (관리자: ai/worker.js 를 Cloudflare에 다시 배포)");
+      const got = (j.questions || []).filter(x=> x && x.q && Array.isArray(x.choices) && x.choices.length === 5 && x.answer >= 1 && x.answer <= 5 && !qs.some(y=> y.q === x.q));
+      if(!got.length){ if(tries >= 2 && !qs.length) throw new Error("문제를 만들지 못했어요 (" + (j.error || "빈 응답") + "). 잠시 뒤 다시 해 보세요."); continue; }
+      qs.push(...got.slice(0, n));
+    }
+    if(!qs.length) throw new Error("문제를 만들지 못했어요.");
+    const id = Date.now().toString(36), a = stAcc();
+    const base = agFiles.map(f=> f.name.replace(/\.[^.]+$/, "")).join(", ");
+    const set = { id, ts: Date.now(), title: (agOpt.subj ? agOpt.subj + " · " : "") + (base.length > 40 ? base.slice(0, 40) + "…" : base) + " (" + qs.length + "문제)", subj: agOpt.subj || "기타", level: agOpt.level, files: agFiles.map(f=> f.name).slice(0, 10), qs, author: a ? a.id : "" };
+    agSave([set].concat(agLoad()));
+    const up = await agUpload(set);
+    agFiles = []; agBusy = false;
+    agStatus(qs.length + "문제를 만들었어요!" + (a ? (up ? "" : " (서버 저장은 실패해서 이 기기에만 있어요)") : " (로그인하면 다른 기기에서도 볼 수 있어요)"));
+    renderAiGen();
+    agPlay(id);
+  }catch(e){ agBusy = false; renderAiGen(); agStatus(String(e && e.message || e).replace(/^TypeError: Failed to fetch$/, "인터넷 연결을 확인해 주세요."), true); }
+}
+function renderAiGen(){
+  const body = document.getElementById("agBody"); if(!body) return;
+  const a = stAcc(), isAdmin = !!(a && a.id === REPORT_ADMIN);
+  if(a && agServer === null){ agServer = []; agFetchServer().then(()=>{ if(activeTab === "aigen" && !agBusy) renderAiGen(); }); }
+  const subjOpts = ['<option value="">과목 고르기 (선택)</option>'].concat(FINAL_SUBJECTS.map(s=> '<option' + (agOpt.subj === s.name ? ' selected' : '') + '>' + escapeHtml(s.name) + '</option>'), ['<option' + (agOpt.subj === "기타" ? ' selected' : '') + '>기타</option>']).join("");
+  const sets = agAll(), mine = sets.filter(x=> !x.author || !a || x.author === a.id), others = isAdmin ? sets.filter(x=> a && x.author && x.author !== a.id) : [];
+  const row = x=> '<div class="ag-set"><div class="ag-info"><div class="ag-t">' + (x.level === "hard" ? '<span class="ag-badge">심화</span>' : '') + escapeHtml(x.title) + '</div><div class="ag-m">' + (x.author && isAdmin ? whoName(x.author) + ' · ' : '') + fmtRepTime(x.ts) + ' · ' + x.qs.length + '문제' + (x.files && x.files.length ? ' · ' + escapeHtml(x.files.join(", ").slice(0, 40)) : '') + '</div></div>' +
+    '<button type="button" data-ag-play="' + x.id + '">풀기</button>' + ((!x.author || (a && x.author === a.id)) ? '<button type="button" class="ghost" data-ag-del="' + x.id + '" aria-label="삭제">✕</button>' : '') + '</div>';
+  body.innerHTML =
+    '<div class="ag-card"><h4>1. 파일 올리기</h4><label class="ag-drop"><input type="file" id="agFile" multiple accept=".pdf,image/*,.txt,.md" hidden><b>📄 PDF · 📷 사진 · 📝 txt</b>학습지, 교과서 사진, 필기, 프린트 다 돼요 (여러 개 가능)</label>' +
+      (agFiles.length ? '<ul class="ag-files">' + agFiles.map((f, i)=> '<li>• ' + escapeHtml(f.name) + ' <small>(' + Math.max(1, Math.round(f.size / 1024)) + 'KB)</small> <button type="button" class="ag-pill" style="padding:2px 8px" data-ag-rm="' + i + '">빼기</button></li>').join("") + '</ul>' : '') + '</div>' +
+    '<div class="ag-card"><h4>2. 어떻게 만들까?</h4>' +
+      '<div class="ag-row"><span>과목</span><select id="agSubj">' + subjOpts + '</select></div>' +
+      '<div class="ag-row"><span>문제 수</span>' + [5,10,20,30,50].map(n=> '<button type="button" class="ag-pill' + (agOpt.count === n ? ' on' : '') + '" data-ag-n="' + n + '">' + n + '</button>').join("") + '</div>' +
+      '<div class="ag-row"><span>난이도</span>' + [["basic","기본"],["hard","심화"]].map(([k, t])=> '<button type="button" class="ag-pill' + (agOpt.level === k ? ' on' : '') + '" data-ag-l="' + k + '">' + t + '</button>').join("") + '</div>' +
+      '<div class="ag-row"><span>요청</span><input type="text" id="agFocus" maxlength="200" placeholder="(선택) 예: 2단원 위주로, 계산 문제 많이" value="' + escapeHtml(agOpt.focus) + '"></div>' +
+      '<button type="button" class="ag-go" id="agGo"' + (agBusy ? ' disabled' : '') + '>' + (agBusy ? '만드는 중…' : '✨ 문제 만들기') + '</button>' +
+      '<div class="ag-msg' + (agErr ? ' err' : '') + '" id="agMsg">' + escapeHtml(agMsg) + '</div></div>' +
+    '<div class="ag-card"><h4>' + (isAdmin ? '내가 만든 문제' : '만든 문제') + ' <small style="color:var(--ink-faint);font-weight:600">' + mine.length + '세트</small></h4>' + (mine.length ? mine.map(row).join("") : '<div class="st-note">아직 만든 문제가 없어요.</div>') + '</div>' +
+    (isAdmin ? '<div class="ag-card"><h4>친구들이 만든 문제 <small style="color:var(--ink-faint);font-weight:600">' + others.length + '세트</small> <button type="button" class="ag-pill" id="agReload" style="float:right;padding:3px 10px">새로고침</button></h4>' + (others.length ? others.map(row).join("") : '<div class="st-note">아직 없어요.</div>') + '</div>' : '') +
+    '<p class="st-note">AI가 올린 자료만 보고 만든 문제예요. 정답·해설이 틀릴 수 있으니 이상하면 🚩 신고해 주세요.' + (a ? ' 만든 문제는 이 아이디로 저장돼서 다른 기기에서도 보여요.' : ' 로그인하면 다른 기기에서도 볼 수 있어요.') + '</p>';
+  const fi = document.getElementById("agFile");
+  fi.onchange = ()=>{ agFiles = agFiles.concat([...fi.files]).slice(0, 20); agStatus(""); renderAiGen(); };
+  body.querySelectorAll("[data-ag-rm]").forEach(b=> b.onclick = ()=>{ agFiles.splice(+b.dataset.agRm, 1); renderAiGen(); });
+  document.getElementById("agSubj").onchange = e=>{ agOpt.subj = e.target.value; };
+  document.getElementById("agFocus").oninput = e=>{ agOpt.focus = e.target.value; };
+  body.querySelectorAll("[data-ag-n]").forEach(b=> b.onclick = ()=>{ agOpt.count = +b.dataset.agN; renderAiGen(); });
+  body.querySelectorAll("[data-ag-l]").forEach(b=> b.onclick = ()=>{ agOpt.level = b.dataset.agL; renderAiGen(); });
+  document.getElementById("agGo").onclick = agGenerate;
+  body.querySelectorAll("[data-ag-play]").forEach(b=> b.onclick = ()=> agPlay(b.dataset.agPlay));
+  body.querySelectorAll("[data-ag-del]").forEach(b=> b.onclick = async ()=>{
+    if(!confirm("이 문제 세트를 지울까요?")) return;
+    const id = b.dataset.agDel; agSave(agLoad().filter(x=> x.id !== id));
+    const A = window.__seoikAcc; if(A && A.acc()){ try{ const tok = await A.idToken(); await fetch(fsBase() + "/shared_notes/ag_" + id, { method:"DELETE", headers:{ Authorization:"Bearer " + tok } }); }catch(e){} }
+    if(agServer) agServer = agServer.filter(x=> x.id !== id); renderAiGen(); });
+  const rl = document.getElementById("agReload"); if(rl) rl.onclick = ()=>{ agServer = null; renderAiGen(); };
+}
 let pdfjsP = null;
 function loadPdfJs(){
   if(window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
