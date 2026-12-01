@@ -1,0 +1,20 @@
+plugins { id 'com.android.application' }
+android {
+  namespace 'com.seoik.app'
+  compileSdk 34
+  defaultConfig {
+    applicationId 'com.seoik.app'
+    minSdk 24
+    targetSdk 34
+    versionCode 1
+    versionName '1.0'
+  }
+  signingConfigs {
+    rel { storeFile file('seoik.keystore'); storePassword 'seoik1234'; keyAlias 'seoik'; keyPassword 'seoik1234' }
+  }
+  buildTypes {
+    release { minifyEnabled false; signingConfig signingConfigs.rel }
+    debug { signingConfig signingConfigs.rel }
+  }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
