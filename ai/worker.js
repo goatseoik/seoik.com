@@ -14,6 +14,7 @@ export default {
     if (!ALLOW.includes(origin)) return new Response("forbidden", { status: 403, headers: cors });
     let body; try { body = await req.json(); } catch (e) { return new Response("bad", { status: 400, headers: cors }); }
     if (body.mode === "gen") return gen(body, env, cors);
+    if (body.mode === "lesson") return lesson(body, env, cors);
     const q = String(body.question || "").slice(0, 600), ctx = String(body.context || "").slice(0, 4000);
     const hist = (Array.isArray(body.history) ? body.history : []).slice(-6).flatMap(h => [
       { role: "user", parts: [{ text: String(h.q).slice(0, 400) }] }, { role: "model", parts: [{ text: String(h.a).slice(0, 1200) }] }]);
@@ -61,4 +62,40 @@ async function gen(body, env, cors) {
   try { questions = (JSON.parse(raw).questions || []).filter(x => x && Array.isArray(x.choices) && x.choices.length === 5 && x.answer >= 1 && x.answer <= 5); } catch (e) {}
   const error = questions.length ? "" : ((j.error && (j.error.status + " " + j.error.message)) || (raw ? "형식 오류" : "HTTP " + r.status));
   return new Response(JSON.stringify({ gen: 1, questions, error }), { headers: { ...cors, "Content-Type": "application/json" } });
+}
+
+/* ---------- 공부 로드맵: 자료 한 덩어리로 레슨(제목·요약·핵심·플래시카드·문제)을 만든다 ---------- */
+const LESSON_SYSTEM = "너는 고등학교 1학년 내신 공부 코치야. 학생이 올린 [자료] 한 덩어리를 짧은 레슨 하나로 만든다. 자료에 없는 사실은 쓰지 마. " +
+  "title: 이 자료의 핵심 주제(18자 이내). summary: 핵심 줄거리 3~4문장. points: 시험에 나올 핵심 개념 4~6개(각 1문장). " +
+  "cards: 플래시카드 6~10장. front는 용어·개념·짧은 질문, back은 정답과 1~2문장 설명. " +
+  "questions: 5지선다 문제. 정답은 하나, 오답은 그럴듯하지만 자료와 어긋나게, 다섯 선지 길이를 비슷하게, 정답 번호(1~5)를 고르게 섞고, 해설은 자료 근거로 2~3문장. " +
+  "문제 문장은 한국어 시험지 말투. 자료가 영어 지문이면 passage에 지문을 넣고 내신 영어 유형으로 낸다.";
+async function lesson(body, env, cors) {
+  const n = Math.max(3, Math.min(12, +body.count || 8));
+  const level = body.level === "hard" ? "기본 문제 절반 + 응용·함정 선지가 있는 심화 문제 절반" : "핵심 개념을 확인하는 기본 문제";
+  const text = String(body.text || "").slice(0, 40000);
+  const imgs = (Array.isArray(body.images) ? body.images : []).slice(0, 6).filter(x => x && x.data);
+  const prompt = "[과목] " + String(body.subject || "기타").slice(0, 40) + "\n[목표 성적] " + String(body.target || "A").slice(0, 4) + "\n[난이도] " + level +
+    "\n[문제 수] " + n + "개\n[자료]\n" + (text || "(첨부한 사진 참고)");
+  const parts = [{ text: prompt }].concat(imgs.map(x => ({ inline_data: { mime_type: x.mime || "image/jpeg", data: String(x.data) } })));
+  const Q = { type: "OBJECT", properties: { q: { type: "STRING" }, passage: { type: "STRING" }, choices: { type: "ARRAY", items: { type: "STRING" } }, answer: { type: "INTEGER" }, explain: { type: "STRING" } }, required: ["q", "choices", "answer", "explain"] };
+  const schema = { type: "OBJECT", properties: { title: { type: "STRING" }, summary: { type: "STRING" }, points: { type: "ARRAY", items: { type: "STRING" } },
+    cards: { type: "ARRAY", items: { type: "OBJECT", properties: { front: { type: "STRING" }, back: { type: "STRING" } }, required: ["front", "back"] } },
+    questions: { type: "ARRAY", items: Q } }, required: ["title", "summary", "points", "cards", "questions"] };
+  const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + (env.GEN_MODEL || env.MODEL || "gemini-3.5-flash-lite") + ":generateContent?key=" + env.GEMINI_KEY, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ systemInstruction: { parts: [{ text: LESSON_SYSTEM }] }, contents: [{ role: "user", parts }],
+      generationConfig: { maxOutputTokens: 14000, temperature: 0.5, responseMimeType: "application/json", responseSchema: schema } })
+  });
+  const j = await r.json().catch(() => ({}));
+  const raw = (((j.candidates || [])[0] || {}).content || {}).parts?.map(p => p.text).join("") || "";
+  let lessonOut = null;
+  try {
+    const o = JSON.parse(raw);
+    o.questions = (o.questions || []).filter(x => x && Array.isArray(x.choices) && x.choices.length === 5 && x.answer >= 1 && x.answer <= 5);
+    o.cards = (o.cards || []).filter(c => c && c.front && c.back);
+    if (o.questions.length || o.cards.length) lessonOut = o;
+  } catch (e) {}
+  const error = lessonOut ? "" : ((j.error && (j.error.status + " " + j.error.message)) || (raw ? "형식 오류" : "HTTP " + r.status));
+  return new Response(JSON.stringify({ lesson: lessonOut, error }), { headers: { ...cors, "Content-Type": "application/json" } });
 }

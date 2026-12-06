@@ -1633,6 +1633,204 @@ body.in-memo .bottomnav, body.in-memo .term-bar, body.in-memo #zbFloat, body.in-
   .ag-set button{ border:0; border-radius:10px; padding:8px 12px; font:700 13px var(--sans); cursor:pointer; background:var(--blue); color:#fff; }
   .ag-set button.ghost{ background:none; color:var(--ink-faint); padding:8px 6px; }
   .ag-badge{ display:inline-block; font-size:11px; font-weight:800; color:var(--blue); background:var(--blue-soft); border-radius:6px; padding:1px 6px; margin-right:4px; }
+  /* ===== 공부 로드맵 (듀오링고식) ===== */
+  .rd-wrap{ padding:10px 16px 130px; max-width:560px; margin:0 auto; }
+  body.rd-focus{ overflow:hidden; }
+  .rd-mascot{ display:block; }
+  .rd-mascot.sm{ width:68px; height:71px; flex-shrink:0; }
+  .rd-mascot.bob{ animation:rdBob 2.4s ease-in-out infinite; }
+  .rd-mascot.jump{ animation:rdJump 1s ease-in-out infinite; }
+  @keyframes rdBob{ 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-7px) } }
+  @keyframes rdJump{ 0%,100%{ transform:translateY(0) scale(1,1) } 30%{ transform:translateY(-16px) scale(.96,1.04) } 60%{ transform:translateY(0) scale(1.05,.95) } }
+  .rd-hero{ text-align:center; padding:14px 6px 2px; }
+  .rd-hero .rd-mascot{ width:128px; height:133px; margin:0 auto; }
+  .rd-hero.small .rd-mascot{ width:92px; height:96px; }
+  .rd-hero h3{ margin:8px 0 6px; font-size:21px; letter-spacing:-.03em; }
+  .rd-hero p{ margin:0 auto; max-width:360px; color:var(--ink-soft); font-size:14px; line-height:1.65; word-break:keep-all; }
+  .rd-btn{ display:block; width:100%; border:0; border-radius:16px; padding:15px 12px; font:800 16px var(--sans); color:#fff; background:#58C141; box-shadow:0 5px 0 #3F9A2C; cursor:pointer; margin-top:16px; letter-spacing:.01em; -webkit-tap-highlight-color:transparent; }
+  .rd-btn:active{ transform:translateY(4px); box-shadow:0 1px 0 #3F9A2C; }
+  .rd-btn:disabled{ background:var(--line-soft); box-shadow:0 5px 0 var(--border); color:var(--ink-faint); cursor:default; transform:none; }
+  .rd-btn.blue{ background:#2F9CF0; box-shadow:0 5px 0 #1C77C0; } .rd-btn.blue:active{ box-shadow:0 1px 0 #1C77C0; }
+  .rd-btn.red{ background:#F2545B; box-shadow:0 5px 0 #C93B42; } .rd-btn.red:active{ box-shadow:0 1px 0 #C93B42; }
+  .rd-btn.ghost{ background:var(--card); color:var(--ink); border:2px solid var(--border); box-shadow:0 4px 0 var(--border); }
+  .rd-btn.blue:disabled, .rd-btn.red:disabled{ background:var(--line-soft); box-shadow:0 5px 0 var(--border); color:var(--ink-faint); }
+  .rd-two{ display:grid; grid-template-columns:1fr 1fr; gap:10px; } .rd-two .rd-btn{ margin-top:0; }
+  .rd-sec .rd-two{ margin-top:12px; } .rd-sec .rd-two .rd-btn{ font-size:14px; padding:12px 6px; }
+  .rd-list{ margin-top:6px; }
+  .rd-item{ display:flex; gap:12px; align-items:center; background:var(--card); border:2px solid var(--border); border-radius:18px; padding:13px 12px 13px 14px; margin-top:12px; cursor:pointer; box-shadow:0 4px 0 var(--border); }
+  .rd-gbadge{ flex-shrink:0; width:48px; height:48px; border-radius:50%; background:var(--c); box-shadow:0 4px 0 var(--c2); color:#fff; display:flex; align-items:center; justify-content:center; font:900 17px var(--sans); }
+  .rd-it{ flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; }
+  .rd-it b{ font-size:15.5px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .rd-it small{ font-size:12.5px; color:var(--ink-soft); }
+  .rd-del{ border:0; background:none; color:var(--ink-faint); font-size:16px; padding:6px; cursor:pointer; }
+  .rd-pbar{ height:14px; border-radius:99px; background:var(--line-soft); overflow:hidden; position:relative; }
+  .rd-pbar.sm{ height:8px; margin-top:4px; }
+  .rd-pbar i{ display:block; height:100%; background:#58C141; border-radius:99px; box-shadow:inset 0 3px 0 rgba(255,255,255,.28); transition:width .4s; }
+  .rd-pbar i.rd-indet{ width:40%; animation:rdIndet 1.2s ease-in-out infinite; }
+  @keyframes rdIndet{ 0%{ transform:translateX(-100%) } 100%{ transform:translateX(250%) } }
+  .rd-plab{ font-size:12px; color:var(--ink-faint); font-weight:700; margin:5px 2px 0; }
+  /* 만들기 단계 */
+  .rd-steps{ display:flex; gap:6px; margin:6px 0 12px; } .rd-steps i{ flex:1; height:12px; border-radius:99px; background:var(--line-soft); } .rd-steps i.on{ background:#58C141; }
+  .rd-q{ display:flex; gap:10px; align-items:flex-end; margin:4px 0 12px; }
+  .rd-bubble{ position:relative; background:var(--card); border:2px solid var(--border); border-radius:16px; padding:10px 13px; font-weight:700; font-size:15.5px; line-height:1.45; word-break:keep-all; margin-bottom:14px; }
+  .rd-bubble:before{ content:""; position:absolute; left:-8px; bottom:12px; width:13px; height:13px; background:var(--card); border-left:2px solid var(--border); border-bottom:2px solid var(--border); transform:rotate(45deg); }
+  .rd-opt{ display:flex; gap:12px; align-items:center; width:100%; text-align:left; background:var(--card); border:2px solid var(--border); border-radius:16px; padding:14px; margin-top:10px; box-shadow:0 4px 0 var(--border); font:inherit; color:var(--ink); cursor:pointer; }
+  .rd-opt.on{ border-color:#2F9CF0; background:color-mix(in srgb, #2F9CF0 10%, var(--card)); box-shadow:0 4px 0 #1C77C0; }
+  .rd-opt b{ font-size:28px; line-height:1; } .rd-opt span{ display:flex; flex-direction:column; gap:3px; } .rd-opt strong{ font-size:15.5px; } .rd-opt small{ color:var(--ink-soft); font-size:12.5px; line-height:1.45; word-break:keep-all; }
+  .rd-sub{ margin:10px 2px 4px; } .rd-sub .ag-row > span{ width:40px; }
+  .rd-subjs{ display:flex; flex-wrap:wrap; gap:7px; }
+  .rd-chips{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .rd-cal{ background:var(--card); border:2px solid var(--border); border-radius:18px; padding:12px; }
+  .rd-cal-h{ display:flex; align-items:center; justify-content:space-between; font-weight:800; font-size:16px; margin-bottom:6px; }
+  .rd-cal-h button{ border:0; background:var(--line-soft); color:var(--ink); width:36px; height:36px; border-radius:11px; font-size:20px; cursor:pointer; }
+  .rd-cal-g{ display:grid; grid-template-columns:repeat(7,1fr); gap:4px; text-align:center; }
+  .rd-cal-g .dw{ font-size:12px; color:var(--ink-faint); font-weight:800; padding:4px 0; }
+  .rd-cal-g button{ position:relative; aspect-ratio:1; border:0; border-radius:12px; background:none; color:var(--ink); font:700 15px var(--sans); cursor:pointer; padding:0; }
+  .rd-cal-g .sun{ color:#E5484D; }
+  .rd-cal-g button:disabled{ opacity:.32; cursor:default; }
+  .rd-cal-g button.today{ box-shadow:inset 0 0 0 2px #2F9CF0; }
+  .rd-cal-g button.range{ background:color-mix(in srgb, #58C141 16%, transparent); }
+  .rd-cal-g button.sel{ background:#58C141; color:#fff; box-shadow:0 3px 0 #3F9A2C; }
+  .rd-cal-g button .ex{ position:absolute; left:50%; bottom:4px; width:5px; height:5px; margin-left:-2.5px; border-radius:50%; background:#F2545B; }
+  .rd-dd{ text-align:center; margin-top:12px; font-weight:800; font-size:15px; } .rd-dd em{ font-style:normal; color:#58C141; font-size:22px; } .rd-dd small{ display:block; margin-top:3px; font-size:12.5px; color:var(--ink-soft); font-weight:600; }
+  .rd-grade{ text-align:center; padding:6px 0 0; }
+  .rd-grade .big{ width:120px; height:120px; margin:4px auto 0; border-radius:50%; display:flex; align-items:center; justify-content:center; font:900 50px var(--sans); color:#fff; background:var(--gc); box-shadow:0 7px 0 var(--gc2); transition:background .2s, box-shadow .2s; }
+  .rd-range{ -webkit-appearance:none; appearance:none; width:100%; height:14px; border-radius:99px; background:linear-gradient(90deg, #58C141 var(--p), var(--line-soft) var(--p)); outline:none; margin:28px 0 10px; }
+  .rd-range::-webkit-slider-thumb{ -webkit-appearance:none; appearance:none; width:32px; height:32px; border-radius:50%; background:#fff; border:3px solid #58C141; box-shadow:0 3px 0 #3F9A2C; cursor:pointer; }
+  .rd-range::-moz-range-thumb{ width:26px; height:26px; border-radius:50%; background:#fff; border:3px solid #58C141; cursor:pointer; }
+  .rd-range-l{ display:flex; justify-content:space-between; font-weight:900; color:var(--ink-faint); font-size:15px; padding:0 3px; } .rd-range-l b{ cursor:pointer; min-width:28px; } .rd-range-l b.on{ color:var(--ink); }
+  .rd-gline{ margin-top:16px; background:var(--card); border:2px solid var(--border); border-radius:16px; padding:12px 14px; font-size:13.5px; line-height:1.75; word-break:keep-all; }
+  /* 만드는 중 */
+  .rd-gen{ text-align:center; padding-top:8px; }
+  .rd-gen .rd-mascot{ width:110px; height:114px; margin:0 auto; }
+  .rd-gen h3{ margin:10px 0 4px; font-size:19px; }
+  .rd-gen .ag-msg{ margin:0 0 12px; }
+  .rd-genl{ list-style:none; margin:14px 0 0; padding:0; text-align:left; }
+  .rd-genl li{ display:grid; grid-template-columns:28px 1fr; column-gap:8px; padding:8px 4px; border-top:1px solid var(--line-soft); align-items:center; }
+  .rd-genl li > span{ grid-row:span 2; width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:13px; background:var(--line-soft); color:var(--ink-faint); }
+  .rd-genl li > span svg{ width:20px; height:20px; color:#2F9CF0; }
+  .rd-genl li.ready > span{ background:#58C141; color:#fff; } .rd-genl li.fail > span{ background:#F2545B; color:#fff; }
+  .rd-genl li b{ font-size:14px; } .rd-genl li small{ font-size:12px; color:var(--ink-faint); }
+  .rd-spin{ animation:rdSpin .9s linear infinite; } @keyframes rdSpin{ to{ transform:rotate(360deg) } }
+  /* 길 */
+  .rd-top{ display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin:2px 0 10px; }
+  .rd-chip{ display:inline-flex; align-items:center; gap:3px; padding:6px 10px; border-radius:99px; background:var(--card); border:2px solid var(--border); font:800 13.5px var(--sans); color:var(--ink); }
+  .rd-chip.fire{ color:#FF7A00; } .rd-chip.xp{ color:#D99A00; } .rd-chip.goal{ color:#2F9CF0; }
+  .rd-chip.btn{ margin-left:auto; cursor:pointer; background:#2F9CF0; border-color:#2F9CF0; color:#fff; box-shadow:0 3px 0 #1C77C0; }
+  .rd-banner{ position:sticky; top:calc(57px + env(safe-area-inset-top,0px)); z-index:6; display:flex; align-items:center; gap:10px; background:var(--c); color:#fff; border-radius:16px; padding:12px 12px 12px 15px; margin:22px 0 10px; box-shadow:0 4px 0 var(--c2); }
+  .rd-banner > div{ min-width:0; flex:1; }
+  .rd-banner small{ display:block; font-weight:800; font-size:12.5px; opacity:.92; letter-spacing:.02em; }
+  .rd-banner b{ display:block; font-size:16.5px; line-height:1.35; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .rd-banner .tdy{ background:#fff; color:var(--c2); border-radius:99px; padding:1px 7px; font-size:11px; margin-left:6px; }
+  .rd-banner button{ flex-shrink:0; display:flex; align-items:center; gap:4px; border:2px solid rgba(255,255,255,.5); background:rgba(255,255,255,.16); color:#fff; border-radius:12px; padding:7px 9px; font:800 12.5px var(--sans); cursor:pointer; }
+  .rd-banner button svg{ width:15px; height:15px; }
+  .rd-guide{ background:var(--card); border:2px solid var(--border); border-radius:16px; padding:4px 14px; margin:-2px 0 10px; }
+  .rd-gitem{ padding:10px 0; border-top:1px solid var(--line-soft); font-size:13.5px; line-height:1.6; } .rd-gitem:first-child{ border-top:0; }
+  .rd-gitem > b{ font-size:15px; } .rd-gitem > small{ display:block; color:var(--ink-faint); font-size:12px; } .rd-gitem p{ margin:4px 0; } .rd-gitem ul{ margin:4px 0; padding-left:18px; }
+  .rd-path{ position:relative; padding:34px 0 4px; }
+  .rd-row{ position:relative; display:flex; justify-content:center; height:94px; }
+  .rd-node{ position:relative; transform:translateX(var(--x)); width:72px; height:66px; margin-top:10px; border-radius:50%; border:0; padding:0; background:var(--c); box-shadow:0 8px 0 var(--c2); color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; -webkit-tap-highlight-color:transparent; z-index:1; }
+  .rd-node:active{ transform:translateX(var(--x)) translateY(6px); box-shadow:0 2px 0 var(--c2); }
+  .rd-node svg{ width:32px; height:32px; }
+  .rd-node.is-lock{ background:var(--line-soft); box-shadow:0 8px 0 var(--border); color:var(--ink-faint); }
+  .rd-node.is-lock.is-gen, .rd-node.is-cur.is-gen{ color:#2F9CF0; background:var(--line-soft); box-shadow:0 8px 0 var(--border); }
+  .rd-node.is-fail{ background:#F2545B; box-shadow:0 8px 0 #C93B42; color:#fff; }
+  .rd-node .rd-bang{ font:900 30px var(--sans); }
+  .rd-node.is-gold{ background:#FFC21A; box-shadow:0 8px 0 #D99A00; }
+  .rd-node.is-cur:not(.is-gen):not(.is-fail):before{ content:""; position:absolute; inset:-10px -10px -18px; border-radius:50%; border:6px solid color-mix(in srgb, var(--c) 32%, transparent); }
+  .rd-node.is-cur:not(.is-gen):not(.is-fail){ animation:rdPulse 1.8s ease-in-out infinite; }
+  @keyframes rdPulse{ 0%,100%{ filter:none } 50%{ filter:brightness(1.08) } }
+  .rd-startb{ position:absolute; top:-30px; left:50%; transform:translateX(calc(-50% + var(--x))); background:var(--card); color:var(--c, #58C141); border:2px solid var(--border); border-radius:12px; padding:6px 12px; font:900 14px var(--sans); white-space:nowrap; z-index:3; pointer-events:none; animation:rdBounce 1.3s ease-in-out infinite; }
+  .rd-startb:after{ content:""; position:absolute; left:50%; bottom:-7px; width:11px; height:11px; margin-left:-5.5px; background:var(--card); border-right:2px solid var(--border); border-bottom:2px solid var(--border); transform:rotate(45deg); }
+  @keyframes rdBounce{ 0%,100%{ transform:translateX(calc(-50% + var(--x))) translateY(0) } 50%{ transform:translateX(calc(-50% + var(--x))) translateY(-6px) } }
+  .rd-path .rd-row:first-child .rd-startb{ top:-26px; }
+  .rd-pm{ position:absolute; top:-6px; width:100px; height:104px; pointer-events:none; }
+  .rd-pm .rd-mascot{ width:100%; height:100%; animation:rdBob 3s ease-in-out infinite; }
+  .rd-pop{ position:relative; margin:2px auto 16px; max-width:330px; background:var(--c); color:#fff; border-radius:18px; padding:14px 16px 16px; box-shadow:0 5px 0 var(--c2); animation:rdPopIn .16s ease-out; z-index:4; }
+  .rd-pop:before{ content:""; position:absolute; top:-8px; left:calc(50% + var(--x) - 9px); width:18px; height:18px; background:var(--c); transform:rotate(45deg); border-radius:3px; }
+  @keyframes rdPopIn{ from{ opacity:0; transform:translateY(-6px) scale(.97) } to{ opacity:1; transform:none } }
+  .rd-pop h5{ margin:0 0 5px; font-size:16.5px; line-height:1.35; position:relative; } .rd-pop p{ margin:0 0 12px; font-size:13px; opacity:.94; line-height:1.55; position:relative; word-break:keep-all; }
+  .rd-pop button{ position:relative; width:100%; border:0; border-radius:14px; background:#fff; color:var(--c2); font:900 15.5px var(--sans); padding:12px; box-shadow:0 4px 0 rgba(0,0,0,.16); cursor:pointer; }
+  .rd-pop button.sub{ margin-top:8px; background:rgba(255,255,255,.18); color:#fff; box-shadow:none; font-size:13px; padding:9px; }
+  .rd-pop.lock{ background:var(--card); color:var(--ink); border:2px solid var(--border); box-shadow:0 5px 0 var(--border); }
+  .rd-pop.lock:before{ background:var(--card); border-left:2px solid var(--border); border-top:2px solid var(--border); top:-10px; }
+  .rd-pop.lock button.sub{ background:var(--line-soft); color:var(--ink-soft); }
+  .rd-end{ text-align:center; margin:20px 0 10px; display:flex; flex-direction:column; align-items:center; gap:2px; }
+  .rd-end .rd-flag{ font-size:42px; } .rd-end b{ font-size:17px; } .rd-end small{ color:var(--ink-soft); font-size:12.5px; }
+  .rd-end .rd-mascot{ width:120px; height:125px; }
+  /* 레슨 화면 */
+  .rdl{ position:fixed; inset:0; z-index:1000; background:var(--bg); display:flex; flex-direction:column; }
+  .rdl-top{ display:flex; align-items:center; gap:12px; padding:calc(12px + env(safe-area-inset-top,0px)) 16px 8px; width:100%; max-width:660px; margin:0 auto; box-sizing:border-box; }
+  .rdl-x{ border:0; background:none; font-size:24px; color:var(--ink-faint); cursor:pointer; padding:2px 4px; line-height:1; }
+  .rdl-bar{ flex:1; height:16px; border-radius:99px; background:var(--line-soft); overflow:hidden; } .rdl-bar i{ display:block; height:100%; background:#58C141; border-radius:99px; transition:width .35s; box-shadow:inset 0 4px 0 rgba(255,255,255,.28); }
+  .rdl-xp{ font:900 14px var(--sans); color:#D99A00; white-space:nowrap; }
+  .rdl-body{ flex:1; overflow:auto; -webkit-overflow-scrolling:touch; padding:8px 16px 24px; width:100%; max-width:660px; margin:0 auto; box-sizing:border-box; }
+  .rdl-foot{ border-top:2px solid var(--border); padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px)); background:var(--card); }
+  .rdl-foot-in{ max-width:628px; margin:0 auto; } .rdl-foot .rd-btn{ margin-top:0; }
+  .rdl-foot.ok{ background:color-mix(in srgb, #58C141 20%, var(--card)); border-color:transparent; }
+  .rdl-foot.bad{ background:color-mix(in srgb, #F2545B 17%, var(--card)); border-color:transparent; }
+  .rdl-fb{ display:flex; gap:10px; align-items:flex-start; margin-bottom:12px; max-height:36vh; overflow:auto; }
+  .rdl-fb .ic{ width:42px; height:42px; border-radius:50%; background:var(--card); display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0; }
+  .rdl-fb b{ display:block; font-size:18.5px; margin-top:2px; } .ok .rdl-fb b{ color:#3F9A2C; } .bad .rdl-fb b{ color:#D33A41; }
+  .rdl-fb p{ margin:5px 0 0; font-size:13.5px; line-height:1.6; color:var(--ink); word-break:keep-all; } .rdl-fb p.ans{ font-weight:800; color:#D33A41; } .rdl-fb p.re{ color:var(--ink-soft); font-size:12.5px; }
+  .rdl-tag{ display:inline-block; font:800 12px var(--sans); color:var(--c); background:color-mix(in srgb, var(--c) 14%, transparent); padding:3px 10px; border-radius:99px; margin:4px 0 6px; }
+  .rdl-h{ font-size:21px; font-weight:900; margin:4px 0 8px; letter-spacing:-.02em; line-height:1.35; }
+  .rdl-sum{ font-size:15px; line-height:1.75; margin:0 0 10px; word-break:keep-all; }
+  .rdl-pts{ list-style:none; padding:0; margin:0 0 10px; } .rdl-pts li{ position:relative; padding:8px 10px 8px 34px; margin-bottom:6px; background:var(--card); border:2px solid var(--border); border-radius:12px; font-size:14px; line-height:1.55; word-break:keep-all; }
+  .rdl-pts li:before{ content:"✓"; position:absolute; left:10px; top:8px; width:18px; height:18px; border-radius:50%; background:#58C141; color:#fff; font-size:11px; font-weight:900; display:flex; align-items:center; justify-content:center; }
+  .rdl-keys{ background:var(--card); border:2px solid var(--border); border-radius:14px; padding:10px 12px; max-height:46vh; overflow:auto; font-size:13.5px; line-height:1.65; }
+  .rdl-kh{ font-weight:800; font-size:13px; color:var(--ink-soft); margin-bottom:4px; } .rdl-ksec b{ font-size:13.5px; } .rdl-ksec ul{ margin:4px 0 8px; padding-left:18px; }
+  .rdl-meta{ font-size:12.5px; color:var(--ink-faint); font-weight:700; margin-top:12px; }
+  .rdl-q{ font-size:16.5px; line-height:1.7; font-weight:600; margin:4px 0 14px; word-break:keep-all; }
+  .rdl-ch{ display:flex; gap:12px; align-items:center; width:100%; text-align:left; background:var(--card); border:2px solid var(--border); border-radius:16px; padding:12px 14px; margin-bottom:10px; box-shadow:0 4px 0 var(--border); font:600 15px/1.5 var(--sans); color:var(--ink); cursor:pointer; word-break:keep-all; -webkit-tap-highlight-color:transparent; }
+  .rdl-ch .n{ flex-shrink:0; width:28px; height:28px; border-radius:9px; border:2px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:800; color:var(--ink-soft); }
+  .rdl-ch.on{ border-color:#2F9CF0; background:color-mix(in srgb, #2F9CF0 10%, var(--card)); box-shadow:0 4px 0 #1C77C0; } .rdl-ch.on .n{ border-color:#2F9CF0; color:#2F9CF0; }
+  .rdl-ch.right{ border-color:#58C141; background:color-mix(in srgb, #58C141 14%, var(--card)); box-shadow:0 4px 0 #3F9A2C; } .rdl-ch.right .n{ border-color:#58C141; color:#3F9A2C; }
+  .rdl-ch.wrong{ border-color:#F2545B; background:color-mix(in srgb, #F2545B 12%, var(--card)); box-shadow:0 4px 0 #C93B42; } .rdl-ch.wrong .n{ border-color:#F2545B; color:#D33A41; }
+  .rdl-ch:disabled{ cursor:default; color:var(--ink); }
+  .rdl-fc{ perspective:1200px; margin:10px 0 8px; }
+  .rdl-fc-in{ position:relative; height:clamp(250px, 48vh, 400px); transition:transform .45s; transform-style:preserve-3d; cursor:pointer; }
+  .rdl-fc.flip .rdl-fc-in{ transform:rotateY(180deg); }
+  .rdl-face{ position:absolute; inset:0; -webkit-backface-visibility:hidden; backface-visibility:hidden; background:var(--card); border:2px solid var(--border); border-radius:22px; box-shadow:0 6px 0 var(--border); padding:34px 18px 18px; overflow:auto; }
+  .rdl-face .in{ min-height:100%; display:flex; flex-direction:column; justify-content:center; font-size:17px; line-height:1.7; text-align:center; word-break:keep-all; }
+  .rdl-face.back{ transform:rotateY(180deg); background:color-mix(in srgb, #2F9CF0 7%, var(--card)); border-color:#2F9CF0; box-shadow:0 6px 0 #1C77C0; }
+  .rdl-face .lbl{ position:absolute; top:12px; left:16px; font:800 11.5px var(--sans); color:var(--ink-faint); letter-spacing:.04em; }
+  .rdl-face small{ display:block; margin-top:10px; font-size:14px; line-height:1.65; color:var(--ink-soft); }
+  .rdl-face .rd-cloze{ text-align:left; font-size:15.5px; }
+  .rd-cloze.revealed .cr-blank{ background:rgba(255,222,64,.55); border-bottom-color:transparent; }
+  :root[data-theme="dark"] .rd-cloze.revealed .cr-blank{ background:rgba(255,210,60,.3); }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .rd-cloze.revealed .cr-blank{ background:rgba(255,210,60,.3); } } .rd-cloze.revealed .cr-blank .cr-ans{ visibility:visible; font-weight:700; }
+  .rd-ctx{ text-align:left; font-size:13px; font-weight:800; color:var(--ink-soft); margin-bottom:10px; line-height:1.5; }
+  body.rd-focus .ai-fab{ display:none !important; }
+  .rd-oxq{ margin-top:12px; font-weight:800; color:#A86BF2; }
+  .rd-ox{ font-size:54px; color:#2F9CF0; line-height:1.1; }
+  .rdl-hint{ text-align:center; font-size:12.5px; color:var(--ink-faint); margin:14px 4px 0; line-height:1.55; word-break:keep-all; }
+  .rdl-two{ display:grid; grid-template-columns:1fr 1fr; gap:10px; } .rdl-two .rd-btn{ margin-top:0; }
+  .rdl-done{ text-align:center; padding-top:16px; }
+  .rdl-done .rd-mascot{ width:136px; height:142px; margin:0 auto; }
+  .rdl-done h2{ font-size:27px; color:#D99A00; margin:12px 0 18px; letter-spacing:-.02em; }
+  .rdl-tiles, .rd-sum{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .rdl-tile{ border:2px solid var(--tc); border-radius:16px; overflow:hidden; background:var(--card); }
+  .rdl-tile small{ display:block; background:var(--tc); color:#fff; font:900 12px var(--sans); padding:5px 0; text-align:center; }
+  .rdl-tile b{ display:block; font-size:20px; padding:12px 2px; color:var(--tc); text-align:center; white-space:nowrap; }
+  .rdl-msg{ font-size:14.5px; font-weight:700; margin:18px 4px 0; line-height:1.6; word-break:keep-all; } .rdl-streak{ color:#FF7A00; font-weight:900; margin-top:8px; }
+  .rd-conf{ position:fixed; top:-16px; width:10px; height:15px; z-index:1002; border-radius:2px; animation:rdFall linear forwards; pointer-events:none; }
+  @keyframes rdFall{ to{ transform:translateY(110vh) rotate(760deg); } }
+  /* 분석 */
+  .rd-sec{ background:var(--card); border:2px solid var(--border); border-radius:18px; padding:14px; margin-top:12px; }
+  .rd-sec h4{ margin:0 0 8px; font-size:15.5px; }
+  .rd-tip{ font-size:12.5px; color:var(--ink-faint); margin:0 0 8px; line-height:1.55; }
+  .rd-empty{ display:flex; gap:12px; align-items:center; } .rd-empty p{ margin:0; font-size:14px; line-height:1.6; }
+  .rd-bar{ display:grid; grid-template-columns:1fr 90px 42px; gap:8px; align-items:center; font-size:13px; margin:7px 0; }
+  .rd-bar .t{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:600; }
+  .rd-bar i{ display:block; height:10px; border-radius:99px; background:var(--line-soft); overflow:hidden; } .rd-bar i em{ display:block; height:100%; background:var(--bc); border-radius:99px; }
+  .rd-bar span:last-child{ text-align:right; font-weight:800; font-variant-numeric:tabular-nums; }
+  .rd-wk{ display:flex; align-items:center; gap:8px; padding:9px 0; border-top:1px solid var(--line-soft); } .rd-wk:first-of-type{ border-top:0; }
+  .rd-wk .t{ flex:1; min-width:0; } .rd-wk .t b{ display:block; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .rd-wk .t small{ color:var(--ink-faint); font-size:12px; }
+  .rd-wk button{ border:0; border-radius:10px; background:#2F9CF0; color:#fff; font:800 12.5px var(--sans); padding:8px 11px; cursor:pointer; box-shadow:0 3px 0 #1C77C0; flex-shrink:0; }
+  .rd-ok svg{ width:20px; height:20px; color:#58C141; }
+  .rd-coach{ white-space:pre-wrap; font-size:14px; line-height:1.75; margin-bottom:6px; word-break:keep-all; }
+  .rd-sec .rd-btn.ghost{ margin-top:10px; padding:12px; font-size:14.5px; }
+  .rd-entry b{ font-size:26px; }
   .dev-badge{ display:inline-block; padding:1px 7px; border-radius:99px; background:var(--navy); color:#fff; font-size:11px; font-weight:800; letter-spacing:.02em; vertical-align:1px; }
   .bp-rc{ font-size:12px; font-weight:700; color:var(--blue); white-space:nowrap; }
   .bd-replies{ margin-top:18px; border-top:1px solid var(--border); padding-top:12px; }
@@ -1861,6 +2059,7 @@ body.in-memo .bottomnav, body.in-memo .term-bar, body.in-memo #zbFloat, body.in-
         <button type="button" class="zb-link" data-go-tab="weak"><span>약점 분석 <em class="zb-open">NEW</em></span><i>›</i></button>
         <button type="button" class="zb-link" data-go-tab="cram"><span>벼락치기 <em class="zb-open">NEW</em></span><i>›</i></button>
       </div>
+        <button type="button" class="zb-link zb-wide" data-go-tab="road"><span>🗺️ 공부 로드맵 — 듀오링고처럼 하루씩 <em class="zb-open">NEW</em></span><i>›</i></button>
         <button type="button" class="zb-link zb-wide" id="homeExamBtn" hidden><span>📝 2회고사 예상 시험지 <em class="zb-open">작년 형식 · NEW</em></span><i>›</i></button>
         <button type="button" class="zb-link zb-wide" data-go-tab="board"><span>📢 업로드 소식 전체보기</span><i>›</i></button>
         <button type="button" class="zb-resume" id="resumeCard" style="display:none;"><span class="zr-tag">이어풀기</span><span class="zr-text"><b id="resumeTitle"></b><small id="resumeSub"></small></span><i>›</i></button>
@@ -1990,6 +2189,7 @@ body.in-memo .bottomnav, body.in-memo .term-bar, body.in-memo #zbFloat, body.in-
       <div class="right"><button class="icon-btn" data-go-home aria-label="홈으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg></button></div>
     </div>
     <div class="my-tools"><button type="button" data-go-tab="weak"><b>📊</b><span>약점 분석</span></button><button type="button" data-go-tab="cram"><b>⚡</b><span>벼락치기</span></button><button type="button" data-go-tab="reports"><b>🚩</b><span id="myRepLabel">내 오류 신고</span></button><button type="button" data-go-tab="studytime"><b>⏱</b><span id="myStLabel">내 학습 시간</span></button></div>
+    <button type="button" class="ag-entry rd-entry" data-go-tab="road"><b>🗺️</b><span><strong>공부 로드맵 <em class="zb-open">NEW</em></strong><small>자료 올리고 시험 날짜·목표 성적만 고르면, 듀오링고처럼 하루씩 레슨·카드·문제 길을 깔아 줘요</small></span><i>›</i></button>
     <button type="button" class="ag-entry" data-go-tab="aigen"><b>📄</b><span><strong>내 파일로 문제 만들기</strong><small>학습지 PDF·교과서 사진을 올리면 AI가 5지선다 문제를 바로 만들어요</small></span><i>›</i></button>
     <div class="my-stat-row" id="myStatRow"></div>
     <div class="section-label">단원별 진행률</div>
@@ -2021,6 +2221,14 @@ body.in-memo .bottomnav, body.in-memo .term-bar, body.in-memo #zbFloat, body.in-
       <div class="left"><button class="icon-btn" data-go-home aria-label="홈으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="title">내 파일로 문제 만들기</span></div>
     </div>
     <div id="agBody" class="ag-wrap"></div>
+  </div>
+
+  <!-- ============ 공부 로드맵 (듀오링고식) ============ -->
+  <div data-view="road">
+    <div class="topbar">
+      <div class="left"><button class="icon-btn" id="rdBack" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span class="title" id="rdTitle">공부 로드맵</span></div>
+    </div>
+    <div id="rdBody" class="rd-wrap"></div>
   </div>
 
   <!-- ============ 학습 시간 ============ -->
@@ -2801,6 +3009,8 @@ function showView(name){
   updateFloat(name);
 }
 function goTab(name){
+  if(name === "road" && activeTab !== "road") window.__rdFrom = activeTab || "home";
+  if(name !== "road" && window.__rdClose) window.__rdClose();
   activeTab = name;
   if(name==="home") renderHome();
   else if(name==="study") renderStudy();
@@ -2814,6 +3024,7 @@ function goTab(name){
   else if(name==="reports") renderReports();
   else if(name==="studytime") renderStudyTime();
   else if(name==="aigen") renderAiGen();
+  else if(name==="road") renderRoad();
   showView(name);
 }
 document.querySelectorAll(".bottomnav button").forEach(b=>{
@@ -5861,7 +6072,7 @@ async function fetchMemPosts(){
    - 이 기기에 계정별로 날짜·과목별 초를 쌓고, 로그인돼 있으면 3분마다 Firestore shared_notes/st_<uid> 에 올린다
      (볼 수 있는 사람: 본인 + 관리자). 기기마다 따로 적고(dev) 관리자 화면에서 합친다 */
 const ST_KEY = "seoik_studytime_v1", ST_DEV_KEY = "seoik_dev_id", ST_CAT = "학습시간";
-const ST_VIEWS = new Set(["quiz","mathquiz","notes","study","mock","wrong","weak","cram","drill","pememo"]);
+const ST_VIEWS = new Set(["quiz","mathquiz","notes","study","mock","wrong","weak","cram","drill","pememo","road"]);
 let stLastInput = Date.now(), stDirty = false, stList = null, stRange = "today";
 ["pointerdown","keydown","touchstart","wheel","scroll"].forEach(ev=> window.addEventListener(ev, ()=>{ stLastInput = Date.now(); }, { passive:true, capture:true }));
 function stDev(){ try{ let d = localStorage.getItem(ST_DEV_KEY); if(!d){ d = "d" + Date.now().toString(36) + Math.random().toString(36).slice(2,6); localStorage.setItem(ST_DEV_KEY, d); } return d; }catch(e){ return "d0"; } }
@@ -6035,20 +6246,43 @@ async function agReadPdf(file, out){
     out.images.push({ mime:"image/jpeg", data: agFileToB64(canvasToSmallJpeg(c)) }); agStatus("스캔 PDF를 사진으로 바꾸는 중… " + i + "쪽");
   }
 }
-async function agMaterial(){
+async function agMaterial(files){
   const out = { text:"", images:[] };
-  for(const f of agFiles){
+  for(const f of (files || agFiles)){
     const name = f.name.toLowerCase();
     if(f.type === "application/pdf" || name.endsWith(".pdf")) await agReadPdf(f, out);
     else if(f.type.startsWith("image/")){ if(out.images.length < 12) out.images.push({ mime:"image/jpeg", data: agFileToB64(await agImgToJpeg(f)) }); }
     else if(/\.(txt|md|csv|html?)$/.test(name) || f.type.startsWith("text/")) out.text += "\n[" + f.name + "]\n" + (await f.text());
-    else throw new Error(f.name + " 은(는) 읽을 수 없는 형식이에요. PDF·사진·txt로 올려 주세요. (한글·워드 파일은 PDF로 저장해서 올리면 돼요)");
+    else if(/\.(pptx|docx|hwpx)$/.test(name)) await agReadZipDoc(f, out);
+    else throw new Error(f.name + " 은(는) 읽을 수 없는 형식이에요. PDF·PPT(pptx)·한글(hwpx)·워드(docx)·사진·txt로 올려 주세요. (옛날 .ppt·.hwp는 PDF로 저장해서 올리면 돼요)");
   }
   out.text = out.text.trim();
   if(!out.text && !out.images.length) throw new Error("파일에서 내용을 찾지 못했어요.");
   return out;
 }
-function agStatus(t, err){ agMsg = t; agErr = !!err; const el = document.getElementById("agMsg"); if(el){ el.textContent = t; el.classList.toggle("err", !!err); } }
+let agStatusHook = null;
+let jszipP = null;
+function loadJsZip(){
+  if(window.JSZip) return Promise.resolve(window.JSZip);
+  if(!jszipP) jszipP = new Promise((ok, no)=>{ const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";
+    sc.onload = ()=> ok(window.JSZip); sc.onerror = ()=>{ jszipP = null; no(new Error("파일 읽기 도구를 못 불러왔어요. 인터넷을 확인해 주세요.")); }; document.head.appendChild(sc); });
+  return jszipP;
+}
+function xmlParaText(xml, pTag, tTag){
+  const re = new RegExp("<" + tTag + "(?:\\s[^>]*)?>([\\s\\S]*?)</" + tTag + ">", "g");
+  return xml.split("</" + pTag + ">").map(p=>{ let m, s = ""; re.lastIndex = 0; while((m = re.exec(p))) s += m[1].replace(/<[^>]+>/g, ""); return s; })
+    .filter(s=> s.trim()).map(s=> s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&")).join("\n");
+}
+/* pptx·docx·hwpx 는 zip 안의 XML에서 글자만 뽑는다 */
+async function agReadZipDoc(f, out){
+  const Z = await loadJsZip(), zip = await Z.loadAsync(await f.arrayBuffer()), name = f.name.toLowerCase(), num = k=> +(k.match(/(\d+)\.xml$/i) || [0, 0])[1];
+  if(name.endsWith(".pptx")){
+    const sl = Object.keys(zip.files).filter(k=> /^ppt\/slides\/slide\d+\.xml$/.test(k)).sort((a, b)=> num(a) - num(b));
+    for(let i = 0; i < sl.length; i++){ const t = xmlParaText(await zip.file(sl[i]).async("string"), "a:p", "a:t"); if(t.trim()) out.text += "\n[" + f.name + " " + (i + 1) + "쪽]\n" + t + "\n"; agStatus("슬라이드 읽는 중… " + (i + 1) + "/" + sl.length); }
+  } else if(name.endsWith(".docx")){ const d = zip.file("word/document.xml"); if(d) out.text += "\n[" + f.name + "]\n" + xmlParaText(await d.async("string"), "w:p", "w:t") + "\n"; }
+  else { const secs = Object.keys(zip.files).filter(k=> /^Contents\/section\d+\.xml$/i.test(k)).sort((a, b)=> num(a) - num(b)); for(const k of secs) out.text += "\n[" + f.name + "]\n" + xmlParaText(await zip.file(k).async("string"), "hp:p", "hp:t") + "\n"; }
+}
+function agStatus(t, err){ if(agStatusHook) return agStatusHook(t, err); agMsg = t; agErr = !!err; const el = document.getElementById("agMsg"); if(el){ el.textContent = t; el.classList.toggle("err", !!err); } }
 async function agGenerate(){
   if(agBusy) return;
   if(!agFiles.length){ agStatus("먼저 파일을 올려 주세요.", true); return; }
@@ -6090,7 +6324,7 @@ function renderAiGen(){
   const row = x=> '<div class="ag-set"><div class="ag-info"><div class="ag-t">' + (x.level === "hard" ? '<span class="ag-badge">심화</span>' : '') + escapeHtml(x.title) + '</div><div class="ag-m">' + (x.author && isAdmin ? whoName(x.author) + ' · ' : '') + fmtRepTime(x.ts) + ' · ' + x.qs.length + '문제' + (x.files && x.files.length ? ' · ' + escapeHtml(x.files.join(", ").slice(0, 40)) : '') + '</div></div>' +
     '<button type="button" data-ag-play="' + x.id + '">풀기</button>' + ((!x.author || (a && x.author === a.id)) ? '<button type="button" class="ghost" data-ag-del="' + x.id + '" aria-label="삭제">✕</button>' : '') + '</div>';
   body.innerHTML =
-    '<div class="ag-card"><h4>1. 파일 올리기</h4><label class="ag-drop"><input type="file" id="agFile" multiple accept=".pdf,image/*,.txt,.md" hidden><b>📄 PDF · 📷 사진 · 📝 txt</b>학습지, 교과서 사진, 필기, 프린트 다 돼요 (여러 개 가능)</label>' +
+    '<div class="ag-card"><h4>1. 파일 올리기</h4><label class="ag-drop"><input type="file" id="agFile" multiple accept=".pdf,.pptx,.docx,.hwpx,image/*,.txt,.md" hidden><b>📄 PDF · PPT · 한글 · 📷 사진</b>학습지, 교과서 사진, 필기, 프린트 다 돼요 (여러 개 가능)</label>' +
       (agFiles.length ? '<ul class="ag-files">' + agFiles.map((f, i)=> '<li>• ' + escapeHtml(f.name) + ' <small>(' + Math.max(1, Math.round(f.size / 1024)) + 'KB)</small> <button type="button" class="ag-pill" style="padding:2px 8px" data-ag-rm="' + i + '">빼기</button></li>').join("") + '</ul>' : '') + '</div>' +
     '<div class="ag-card"><h4>2. 어떻게 만들까?</h4>' +
       '<div class="ag-row"><span>과목</span><select id="agSubj">' + subjOpts + '</select></div>' +
@@ -6134,6 +6368,710 @@ function canvasToSmallJpeg(cv){
   if(url.length > 900000){ const c2 = document.createElement("canvas"); c2.width = cv.width*0.7|0; c2.height = cv.height*0.7|0; c2.getContext("2d").drawImage(cv,0,0,c2.width,c2.height); return canvasToSmallJpeg(c2); }
   return url;
 }
+/* ================= 공부 로드맵 (듀오링고처럼 하루씩) ================= */
+const RD_KEY = "seoik_road_v1";
+const RD_GRADES = ["C","B","B+","A","A+"];
+const RD_G = {
+  "C":  { q:5,  cards:5,  level:"basic", acc:60, per:1, line:"핵심 개념만 가볍게 · 레슨마다 카드 5장 + 5문제" },
+  "B":  { q:6,  cards:6,  level:"basic", acc:70, per:1, line:"기본 개념 + 자주 나오는 문제 · 카드 6장 + 6문제" },
+  "B+": { q:8,  cards:8,  level:"basic", acc:80, per:2, line:"개념 꼼꼼히 + 기본 문제 넉넉히 · 카드 8장 + 8문제" },
+  "A":  { q:10, cards:8,  level:"hard",  acc:85, per:3, line:"심화 문제 섞기 · 카드 8장 + 10문제 · 매일 복습" },
+  "A+": { q:12, cards:10, level:"hard",  acc:92, per:6, line:"함정 선지·최고난도까지 · 카드 10장 + 12문제 · 매일 복습 + 실전 연습" }
+};
+const RD_COLORS = [["#58C141","#3F9A2C"],["#A86BF2","#8048CF"],["#18B0A0","#0E8679"],["#FF9F1C","#D47A00"],["#2F9CF0","#1C77C0"],["#F2608F","#C8406E"],["#7C8BFF","#5966D6"]];
+const RD_OFF = [0, 46, 74, 46, 0, -46, -74, -46];
+const RD_IC = {
+  star:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z"/></svg>',
+  check:'<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  lock:'<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>',
+  dumb:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M2.5 10h2V8a1.5 1.5 0 0 1 1.5-1.5h1A1.5 1.5 0 0 1 8.5 8v3h7V8A1.5 1.5 0 0 1 17 6.5h1A1.5 1.5 0 0 1 19.5 8v2h2v4h-2v2a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5v-3h-7v3A1.5 1.5 0 0 1 7 17.5H6A1.5 1.5 0 0 1 4.5 16v-2h-2z"/></svg>',
+  trophy:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 3h10v1.5h3.5V8a4 4 0 0 1-4 4h-.6A5 5 0 0 1 13 14.8V18h3.5v3h-9v-3H11v-3.2A5 5 0 0 1 8.1 12h-.6a4 4 0 0 1-4-4V4.5H7zm-1.5 3.5V8A2 2 0 0 0 7 9.9V6.5zm13 0H17v3.4A2 2 0 0 0 18.5 8z"/></svg>',
+  flag:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 2.5h2.2v19H5zM8.5 3.5H20l-3 4.5 3 4.5H8.5z"/></svg>',
+  crown:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M3 7.5l4.6 3.8L12 4l4.4 7.3L21 7.5 19.2 19H4.8z"/></svg>',
+  spin:'<svg viewBox="0 0 24 24" class="rd-spin"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-dasharray="36 18" stroke-linecap="round"/></svg>',
+  book:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1 1 0 0 0 0 2H20v2H6.5A2.5 2.5 0 0 1 4 19.5z"/></svg>'
+};
+let rdRoads = null, rdScreen = "list", rdCurId = null, rdSetup = null, rdRun = null, rdLegacy = false, rdPop = null, rdGuide = -1, rdScrollCur = false;
+let rdGenRoad = null, rdGenMsg = "", rdGenErr = "", rdCoachBusy = false;
+const rdGenning = new Set();
+window.__rdFrom = "home";
+
+function rdLoad(){ if(rdRoads) return rdRoads; try{ rdRoads = JSON.parse(localStorage.getItem(RD_KEY) || "[]") || []; }catch(e){ rdRoads = []; } return rdRoads; }
+function rdSave(){ try{ localStorage.setItem(RD_KEY, JSON.stringify(rdLoad())); }catch(e){ pdfToast("기기 저장 공간이 부족해요. 안 쓰는 로드맵을 지워 주세요."); } }
+function rdGet(id){ return rdLoad().find(r=> r.id === id); }
+function rdYmd(d){ d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function rdAddDays(ymd, n){ const [y, m, d] = ymd.split("-").map(Number); return rdYmd(new Date(y, m - 1, d + n)); }
+function rdColor(d){ return RD_COLORS[(d || 0) % RD_COLORS.length]; }
+function rdGradeOf(acc){ return acc >= 92 ? "A+" : acc >= 85 ? "A" : acc >= 80 ? "B+" : acc >= 70 ? "B" : acc >= 60 ? "C" : "D"; }
+function rdDday(road){ const n = dayDiff(road.exam); return n > 0 ? "D-" + n : n === 0 ? "D-DAY" : "시험 끝"; }
+function rdNodes(road){ const out = []; road.days.forEach((dy, d)=> dy.nodes.forEach(n=> out.push(Object.assign({ d }, n)))); return out; }
+function rdKey(n){ return n.t === "L" ? "L" + n.i : n.t === "R" ? "R" + n.d : n.t; }
+function rdCurIdx(road, nodes){ const i = nodes.findIndex(n=> !road.done[rdKey(n)]); return i < 0 ? nodes.length : i; }
+function rdProgress(road){ const ns = rdNodes(road); return ns.length ? Math.round(ns.filter(n=> road.done[rdKey(n)]).length / ns.length * 100) : 0; }
+function rdNodeTitle(road, n){
+  if(n.t === "L"){ const l = road.lessons[n.i]; return (l && l.title) || ("레슨 " + (n.i + 1)); }
+  if(n.t === "R") return (n.d + 1) + "일차 복습";
+  if(n.t === "F") return "총복습";
+  if(n.t === "M") return "실전 연습";
+  if(n.t === "W") return "틀린 문제 다시 풀기";
+  return "헷갈린 카드 복습";
+}
+function rdMascot(mood, cls){
+  const happy = mood === "happy", sad = mood === "sad";
+  const eyes = happy
+    ? '<path d="M27 48 Q36 38 45 48" fill="none" stroke="#1D2B36" stroke-width="4.6" stroke-linecap="round"/><path d="M55 48 Q64 38 73 48" fill="none" stroke="#1D2B36" stroke-width="4.6" stroke-linecap="round"/>'
+    : '<circle cx="36" cy="46" r="11" fill="#fff"/><circle cx="64" cy="46" r="11" fill="#fff"/><circle cx="' + (sad ? 35 : 38) + '" cy="' + (sad ? 49 : 47) + '" r="5.6" fill="#1D2B36"/><circle cx="' + (sad ? 63 : 66) + '" cy="' + (sad ? 49 : 47) + '" r="5.6" fill="#1D2B36"/><circle cx="' + (sad ? 37 : 40) + '" cy="' + (sad ? 47 : 45) + '" r="2" fill="#fff"/><circle cx="' + (sad ? 65 : 68) + '" cy="' + (sad ? 47 : 45) + '" r="2" fill="#fff"/>' +
+      (sad ? '<path d="M25 33 L44 37 M75 33 L56 37" stroke="#1D2B36" stroke-width="3" stroke-linecap="round"/>' : '');
+  const mouth = happy ? '<path d="M40 59 Q50 74 60 59 Z" fill="#E2475B" stroke="#1D2B36" stroke-width="2.6" stroke-linejoin="round"/>'
+    : sad ? '<path d="M43 65 Q50 58 57 65" fill="none" stroke="#1D2B36" stroke-width="3" stroke-linecap="round"/>'
+    : '<path d="M43 60 Q50 67 57 60" fill="none" stroke="#1D2B36" stroke-width="3" stroke-linecap="round"/>';
+  const arms = happy
+    ? '<path d="M14 56 C4 50 3 40 7 33" fill="none" stroke="#2BB088" stroke-width="7" stroke-linecap="round"/><path d="M86 56 C96 50 97 40 93 33" fill="none" stroke="#2BB088" stroke-width="7" stroke-linecap="round"/>'
+    : '<path d="M12 58 C4 61 3 70 8 74" fill="none" stroke="#2BB088" stroke-width="7" stroke-linecap="round"/><path d="M88 58 C96 55 98 46 93 41" fill="none" stroke="#2BB088" stroke-width="7" stroke-linecap="round"/>';
+  return '<svg class="rd-mascot ' + (cls || "") + '" viewBox="0 0 100 104" aria-hidden="true">' +
+    '<ellipse cx="50" cy="100" rx="26" ry="3.6" fill="rgba(0,0,0,.13)"/>' +
+    '<path d="M50 7 C51 12 50 15 50 20" stroke="#2A8F6E" stroke-width="3.5" fill="none" stroke-linecap="round"/>' +
+    '<path d="M50 10 C44 2 33 3 33 10 C40 15 47 14 50 10Z" fill="#7BD35A"/><path d="M51 9 C57 0 69 2 68 9 C61 14 55 13 51 9Z" fill="#94E06F"/>' +
+    '<ellipse cx="37" cy="95" rx="9" ry="5" fill="#239C79"/><ellipse cx="63" cy="95" rx="9" ry="5" fill="#239C79"/>' + arms +
+    '<path d="M50 19 C77 19 90 38 90 60 C90 82 73 95 50 95 C27 95 10 82 10 60 C10 38 23 19 50 19Z" fill="#34C79B"/>' +
+    '<ellipse cx="50" cy="73" rx="24" ry="17" fill="#BDF2E0"/>' + eyes +
+    '<ellipse cx="25" cy="61" rx="6" ry="4" fill="#FF9AA8" opacity=".8"/><ellipse cx="75" cy="61" rx="6" ry="4" fill="#FF9AA8" opacity=".8"/>' + mouth + '</svg>';
+}
+
+/* ---------- 자료 → 레슨 나누기 ---------- */
+function rdRange(labels){
+  const L = [...new Set(labels.filter(Boolean).map(s=> s.replace(/\.(pdf|pptx|docx|hwpx|txt|md|csv|html?)(?= |$)/i, "")))];
+  if(!L.length) return "";
+  const a = L[0], b = L[L.length - 1]; if(a === b) return a;
+  const ma = a.match(/^(.*) (\d+)쪽$/), mb = b.match(/^(.*) (\d+)쪽$/);
+  return (ma && mb && ma[1] === mb[1]) ? ma[1] + " " + ma[2] + "~" + mb[2] + "쪽" : a + " ~ " + b;
+}
+function rdSplit(mat){
+  const pages = []; let cur = null;
+  String(mat.text || "").split("\n").forEach(line=>{
+    const m = line.match(/^\[([^\[\]]{1,120})\]$/);
+    if(m){ cur = { label:m[1], text:"" }; pages.push(cur); }
+    else { if(!cur){ cur = { label:"", text:"" }; pages.push(cur); } cur.text += line + "\n"; }
+  });
+  const P = [];
+  pages.filter(p=> p.text.trim()).forEach(p=>{
+    if(p.text.length <= 3500){ P.push(p); return; }
+    let buf = "";
+    p.text.split("\n").forEach(ln=>{ if(buf.length + ln.length > 3000 && buf.trim()){ P.push({ label:p.label, text:buf }); buf = ""; } buf += ln + "\n"; });
+    if(buf.trim()) P.push({ label:p.label, text:buf });
+  });
+  const out = [];
+  if(P.length){
+    const total = P.reduce((a, p)=> a + p.text.length, 0);
+    const L = Math.max(1, Math.min(20, P.length, Math.max(Math.round(total / 3200), Math.round(P.length / 10))));
+    const grp2 = g=> ({ pages: rdRange(g.map(p=> p.label)), text: g.map(p=> (p.label ? "[" + p.label + "]\n" : "") + p.text).join("").slice(0, 16000), imgs: [] });
+    let g = [], cum = 0;
+    P.forEach(p=>{ g.push(p); cum += p.text.length; if(out.length < L - 1 && cum >= total * (out.length + 1) / L){ out.push(grp2(g)); g = []; } });
+    if(g.length) out.push(grp2(g));
+  }
+  const im = mat.images || [];
+  for(let i = 0; i < im.length; i += 3) out.push({ pages: "사진 " + (i + 1) + (im.length > i + 1 ? "~" + Math.min(i + 3, im.length) : "") + "장", text:"", imgs: im.slice(i, i + 3) });
+  return out;
+}
+function rdGuessTitle(chunk, i){
+  const ls = String(chunk || "").split("\n").map(s=> s.trim()).filter(s=> s && !/^\[.*\]$/.test(s) && s.length >= 3 && s.length <= 30 && /[가-힣A-Za-z]{2}/.test(s));
+  return ls[0] || ("레슨 " + (i + 1));
+}
+
+/* ---------- 서익닷컴 과목 → 레슨 ---------- */
+const RD_STOP = new Set(["공학","교과서","학습지","선생님","언급","문항","심화","최고난도","종합","기출형","모의","범위","섞어","풀기","부터","시험","단원","문제","정리"]);
+function rdToks(s){ return new Set(String(s || "").split(/[^가-힣A-Za-z0-9]+/).map(t=> t.length >= 3 ? t.replace(/(과|와|의|을|를|은|는|에)$/, "") : t).filter(t=> t.length >= 2 && !RD_STOP.has(t))); }
+function rdMatchSecs(sid, u){
+  const n = SUBJECT_NOTES[sid]; if(!n || !n.sections) return [];
+  const nm = String(u.name || "").replace(/\s+/g, ""), ut = rdToks(u.name + " " + (u.desc || ""));
+  let tag0 = -1, bl = 0;
+  n.sections.forEach((s, si)=>{
+    const tag = String(s.tag || "").replace(/\s+/g, "");
+    if(tag && nm.startsWith(tag) && (nm.length === tag.length || /[^0-9A-Za-z가-힣ⅠⅡⅢⅣⅤ①-⑩]/.test(nm.charAt(tag.length))) && tag.length > bl){ tag0 = si; bl = tag.length; }
+  });
+  const sc = n.sections.map((s, si)=>{ let c = 0; rdToks(s.tag + " " + s.title).forEach(t=>{ if(ut.has(t)) c++; }); return c + (si === tag0 ? 3 : 0); });
+  const best = Math.max(0, ...sc);
+  return sc.map((c, si)=> c >= 2 && c >= best * 0.5 ? si : -1).filter(x=> x >= 0);
+}
+function rdSubjList(){ return FINAL_SUBJECTS.filter(s=> s.quiz && s.quiz.length && !s.math && !s.memo); }
+function rdBuildSubj(road){
+  const s = subjById(road.sid), g = RD_G[road.target], CIR = "①②③④⑤⑥⑦⑧⑨⑩";
+  const D = Math.max(1, Math.min(30, dayDiff(road.exam))), LD = D >= 3 ? D - 1 : D, U = Math.max(1, (s.units || []).length);
+  const perDay = { "C":4, "B":5, "B+":6, "A":8, "A+":10 }[road.target];
+  const per = Math.max(1, Math.min(g.per, Math.floor(LD * perDay / U)));
+  road.lessons = [];
+  (s.units || []).forEach(u=>{
+    let sets = (u.indices || []).filter(ix=> !isExamSet(s, ix) && (s.quiz[ix] || []).some(q=> q.type !== "order" && Array.isArray(q.choices)));
+    const basic = sets.filter(ix=> !isAdvanced(s, ix));
+    if(g.level !== "hard" && basic.length) sets = basic;
+    if(sets.length > per){ const step = sets.length / per; sets = Array.from({ length:per }, (_, k)=> sets[Math.floor(k * step)]); }
+    if(!sets.length) return;
+    const si = rdMatchSecs(s.id, u);
+    sets.forEach((ix, k)=>{
+      const qs = s.quiz[ix], idx = qs.map((q, j)=> j).filter(j=> qs[j].type !== "order" && Array.isArray(qs[j].choices) && qs[j].choices.length >= 2);
+      const qi = shuffle(idx).slice(0, g.q).sort((a, b)=> a - b);
+      road.lessons.push({ title: u.name + (sets.length > 1 ? " " + CIR[k % 10] : ""), pages: s.titles[ix] || "", st:"ready", ref:{ sid:s.id, set:ix, qi }, cardSi: si, cardPart:[k, sets.length], summary: u.desc || "", points: [] });
+    });
+  });
+}
+function rdPlanDays(road){
+  const D = Math.max(1, Math.min(30, dayDiff(road.exam))), L = road.lessons.length, LD = D >= 3 ? D - 1 : D;
+  road.days = [];
+  for(let d = 0; d < D; d++) road.days.push({ date: rdAddDays(road.start, d), nodes: [] });
+  for(let i = 0; i < L; i++){ const d = Math.min(LD - 1, Math.floor(i * LD / Math.max(1, L))); road.days[d].nodes.push({ t:"L", i }); }
+  road.days.forEach((dy, d)=>{ if(d < LD && d < D - 1) dy.nodes.push({ t:"R" }); });
+  road.days[D - 1].nodes.push({ t:"F" }, { t:"M" });
+}
+
+/* ---------- 문제·카드 꺼내기 ---------- */
+function rdLessonQs(road, li){
+  const l = road.lessons[li]; if(!l || l.st !== "ready") return [];
+  if(l.ref){
+    const s = subjById(l.ref.sid), set = (s && s.quiz[l.ref.set]) || [];
+    return l.ref.qi.map((qi, k)=>{ const q = set[qi]; if(!q || !Array.isArray(q.choices)) return null;
+      return { key: li + ":" + k, li, q: q.q, choices: q.choices.map(c=> escapeHtml(String(c))), correct: q.correct, fixed: !!q.fixed, explain: escapeHtml(String(q.explain || "")) }; }).filter(Boolean);
+  }
+  return (l.qs || []).map((x, k)=> ({ key: li + ":" + k, li,
+    q: escapeHtml(String(x.q)).replace(/\n/g, "<br>") + (x.passage ? '<div class="mat-wrap"><div class="mat-label">자료</div><div class="mat-box">' + escapeHtml(String(x.passage)).replace(/\n/g, "<br>") + '</div></div>' : ""),
+    choices: x.choices.map(c=> escapeHtml(String(c))), correct: (+x.answer) - 1, explain: escapeHtml(String(x.explain || "")) }));
+}
+function rdQCards(road, li){
+  return rdLessonQs(road, li).map((q, k)=>{ const stem = plainText(q.q); return { key: li + ":q" + k, f: escapeHtml(stem.length > 170 ? stem.slice(0, 170) + "…" : stem), b: '<b>' + q.choices[q.correct] + '</b>' + (q.explain ? '<small>' + q.explain + '</small>' : '') }; });
+}
+/* 개념 노트의 형광펜·동그라미 줄 → 빈칸 카드 (어느 항목 얘기인지 앞 제목을 붙인다) */
+const RD_NC = {};
+function rdCtx(blk, box){
+  let node = blk;
+  while(node && node !== box){
+    for(let p = node.previousElementSibling; p; p = p.previousElementSibling) if(/^H[2-5]$/.test(p.tagName)) return p.textContent;
+    node = node.parentElement;
+    if(node && node !== box && node.tagName === "LI"){ const c = node.cloneNode(true); c.querySelectorAll("ul, ol, table").forEach(x=> x.remove()); const t = c.textContent.trim(); if(t) return t; }
+  }
+  return "";
+}
+function rdNoteCards(sid){
+  if(RD_NC[sid]) return RD_NC[sid];
+  const n = SUBJECT_NOTES[sid], out = [], box = document.createElement("div");
+  ((n && n.sections) || []).forEach((sec, si)=>{
+    box.innerHTML = sec.html || "";
+    box.querySelectorAll("svg, img, canvas, script, style, button, .nb-bar, .nt-return").forEach(x=> x.remove());
+    const seen = new Set();
+    box.querySelectorAll(".mk-hl, .mk-circle, .ox-a").forEach(m=>{
+      const blk = m.closest("li, tr, p, h4, dd, dt, blockquote") || m.parentElement;
+      if(!blk || blk === box || seen.has(blk)) return; seen.add(blk);
+      const ctx = rdCtx(blk, box).replace(/\s+/g, " ").replace(/^[ⓐ-ⓩ①-⑳\d]+[.)]?\s*/, "").trim();
+      let el;
+      if(blk.tagName === "TR"){ el = document.createElement("span"); el.innerHTML = [...blk.children].map(td=> td.innerHTML.trim()).filter(Boolean).join(' <span class="cr-sep">·</span> '); }
+      else { el = blk.cloneNode(true); el.querySelectorAll("ul, ol, table").forEach(x=> x.remove()); }
+      if(((el.textContent || "").replace(/\s+/g, "")).length < 2) return;
+      const a = el.querySelector(".ox-a");
+      if(a){ const ans = (a.textContent || "").replace(/[→\s]/g, "").toUpperCase(); a.remove(); const why = el.querySelector("small"), w = why ? why.innerHTML : ""; if(why) why.remove();
+        if(ans === "O" || ans === "X") out.push({ si, type:"ox", ctx, html: el.innerHTML.trim(), ans, why: w }); return; }
+      const hs = [...el.querySelectorAll(".mk-hl, .mk-circle")].filter(x=> !x.querySelector(".mk-hl, .mk-circle") && (x.textContent || "").trim());
+      if(!hs.length) return;
+      hs.slice(0, 3).forEach(x=>{ const sp = document.createElement("span"); sp.className = "cr-blank"; sp.innerHTML = '<span class="cr-ans">' + x.innerHTML + '</span>'; x.replaceWith(sp); });
+      out.push({ si, type:"blank", ctx, html: el.innerHTML });
+    });
+  });
+  return (RD_NC[sid] = out);
+}
+function rdLessonCards(road, li){
+  const l = road.lessons[li]; if(!l || l.st !== "ready") return [];
+  if(l.ref){
+    const all = (l.cardSi || []).length ? rdNoteCards(l.ref.sid).filter(c=> l.cardSi.includes(c.si)) : [];
+    const mine = all.filter((c, j)=> j % l.cardPart[1] === l.cardPart[0]);
+    const cx = c=> c.ctx ? '<div class="rd-ctx">📌 ' + escapeHtml(c.ctx.length > 46 ? c.ctx.slice(0, 46) + "…" : c.ctx) + '</div>' : '';
+    if(mine.length) return mine.map((c, k)=> c.type === "ox"
+      ? { key: li + ":" + k, f: cx(c) + '<div class="rd-cloze">' + c.html + '</div><div class="rd-oxq">O일까, X일까?</div>', b: '<b class="rd-ox">' + c.ans + '</b>' + (c.why ? '<small>' + c.why + '</small>' : '') }
+      : { key: li + ":" + k, f: cx(c) + '<div class="rd-cloze">' + c.html + '</div>', b: cx(c) + '<div class="rd-cloze revealed">' + c.html + '</div>' });
+    return rdQCards(road, li);
+  }
+  if(l.cards && l.cards.length) return l.cards.map((c, k)=> ({ key: li + ":" + k, f: escapeHtml(c.front), b: escapeHtml(c.back).replace(/\n/g, "<br>") }));
+  return rdQCards(road, li);
+}
+function rdKeyLines(l){
+  if(!l.ref || !(l.cardSi || []).length) return "";
+  const cd = cramData(l.ref.sid); if(!cd) return "";
+  return cd.secs.filter(s=> l.cardSi.includes(s.si)).map(s=> '<div class="rdl-ksec"><b>' + escapeHtml(s.title) + '</b><ul>' + s.html + '</ul></div>').join("");
+}
+function rdScope(road, n){
+  const ready = i=> road.lessons[i] && road.lessons[i].st === "ready";
+  if(n.t === "R"){
+    const mine = road.days[n.d].nodes.filter(x=> x.t === "L").map(x=> x.i);
+    if(mine.length) return mine.filter(ready);
+    const prev = []; road.days.slice(0, n.d).forEach(dy=> dy.nodes.forEach(x=>{ if(x.t === "L") prev.push(x.i); }));
+    return prev.filter(ready);
+  }
+  return road.lessons.map((_, i)=> i).filter(ready);
+}
+
+/* ---------- AI로 레슨 만들기 ---------- */
+async function rdPost(body){
+  const r = await fetch(AG_URL, { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify(body) });
+  return r.json().catch(()=> ({}));
+}
+function rdFromLesson(o, l, i){
+  const qs = (o.questions || []).filter(x=> x && x.q && Array.isArray(x.choices) && x.choices.length === 5 && x.answer >= 1 && x.answer <= 5)
+    .map(x=> ({ q:String(x.q), passage: x.passage ? String(x.passage) : "", choices: x.choices.map(String), answer: +x.answer, explain: String(x.explain || "") }));
+  if(!qs.length) throw new Error("문제를 못 만들었어요");
+  return { title: String(o.title || "").trim().slice(0, 30) || rdGuessTitle(l.chunk, i), summary: String(o.summary || "").slice(0, 700),
+    points: (o.points || []).map(String).filter(Boolean).slice(0, 6),
+    cards: (o.cards || []).filter(c=> c && c.front && c.back).slice(0, 12).map(c=> ({ front: String(c.front).slice(0, 220), back: String(c.back).slice(0, 420) })), qs };
+}
+async function rdCallLesson(road, l, i, imgs){
+  const g = RD_G[road.target];
+  const base = { subject: road.subj || "기타", level: g.level, target: road.target, text: l.chunk || "", images: imgs || [] };
+  if(!rdLegacy){
+    const j = await rdPost(Object.assign({ mode:"lesson", count: g.q }, base));
+    if(j.lesson) return rdFromLesson(j.lesson, l, i);
+    if("lesson" in j) throw new Error(j.error || "빈 응답");
+    rdLegacy = true;
+  }
+  const j = await rdPost(Object.assign({ mode:"gen", count: Math.min(10, g.q), focus:"이 부분의 핵심 개념을 고르게" }, base));
+  if(!j.gen) throw new Error("AI 서버 업데이트가 필요해요");
+  const o = rdFromLesson({ questions: j.questions }, l, i);
+  o.title = rdGuessTitle(l.chunk, i);
+  return o;
+}
+async function rdGenOne(road, i, imgs){
+  const l = road.lessons[i]; l.st = "gen"; l.err = ""; rdRefresh();
+  for(let t = 0; t < 2; t++){
+    try{ Object.assign(l, await rdCallLesson(road, l, i, imgs), { st:"ready", err:"" }); break; }
+    catch(e){ l.st = "fail"; l.err = String(e && e.message || e).replace(/^TypeError: Failed to fetch$/, "인터넷 연결을 확인해 주세요."); if(t === 0) await new Promise(ok=> setTimeout(ok, 1500)); }
+  }
+  rdSave(); rdRefresh();
+}
+async function rdGenAll(road, imgs){
+  if(rdGenning.has(road.id)) return;
+  rdGenning.add(road.id);
+  road.lessons.forEach((l, i)=>{ if(l.st !== "ready" && !l.chunk && !(imgs && imgs[i] && imgs[i].length)){ l.st = "fail"; l.err = "사진 자료는 다시 올려야 만들 수 있어요"; } });
+  const q = road.lessons.map((_, i)=> i).filter(i=> road.lessons[i].st !== "ready" && road.lessons[i].st !== "fail");
+  const work = async ()=>{ while(q.length){ const i = q.shift(); await rdGenOne(road, i, imgs ? imgs[i] : null); } };
+  try{ await Promise.all([work(), work(), work()]); } finally { rdGenning.delete(road.id); rdSave(); rdRefresh(); }
+}
+function rdRefresh(){
+  if(activeTab !== "road") return;
+  if(rdScreen === "gen" && rdGenRoad && rdGenRoad.lessons.length && rdGenRoad.lessons.every(l=> l.st === "ready" || l.st === "fail")){ const id = rdGenRoad.id; rdGenRoad = null; rdOpen(id); return; }
+  if(rdScreen === "gen" || rdScreen === "path"){ const y = window.scrollY; renderRoad(); window.scrollTo(0, y); }
+}
+async function rdCreate(){
+  const S = rdSetup, target = RD_GRADES[S.target];
+  const road = { id: Date.now().toString(36), ts: Date.now(), src:S.src, sid:S.sid, subj:S.subj, exam:S.exam, target, start: rdYmd(), lessons:[], days:[], done:{}, xp:0, streak:{ n:0, last:"" }, title:"" };
+  if(S.src === "subj"){
+    const s = subjById(S.sid); road.subj = s.name; road.title = s.name + " 시험 로드맵";
+    rdBuildSubj(road);
+    if(!road.lessons.length){ pdfToast("이 과목은 아직 문제가 없어요"); return; }
+    rdPlanDays(road); rdLoad().unshift(road); rdSave(); rdSetup = null; rdOpen(road.id); return;
+  }
+  const f0 = S.files[0].name.replace(/\.[^.]+$/, "");
+  road.title = S.title.trim() || ((S.subj && S.subj !== "기타" ? S.subj + " · " : "") + (f0.length > 26 ? f0.slice(0, 26) + "…" : f0) + (S.files.length > 1 ? " 외 " + (S.files.length - 1) + "개" : ""));
+  rdScreen = "gen"; rdGenRoad = road; rdGenMsg = "자료 읽는 중…"; rdGenErr = ""; renderRoad(); window.scrollTo(0, 0);
+  let parts;
+  try{
+    agStatusHook = t=> rdGenStatus(t);
+    const mat = await agMaterial(S.files);
+    parts = rdSplit(mat);
+    if(!parts.length) throw new Error("자료에서 내용을 찾지 못했어요.");
+  }catch(e){ agStatusHook = null; rdGenErr = String(e && e.message || e); renderRoad(); return; }
+  agStatusHook = null;
+  road.lessons = parts.map(p=> ({ title:"", pages:p.pages, chunk:p.text, st:"todo" }));
+  rdPlanDays(road); rdLoad().unshift(road); rdSave(); rdSetup = null; renderRoad();
+  rdGenAll(road, parts.map(p=> p.imgs));
+}
+function rdGenStatus(t){ rdGenMsg = t; const el = document.getElementById("rdGenMsg"); if(el) el.textContent = t; }
+
+/* ---------- 레슨 진행 ---------- */
+function rdStart(road, n){
+  const key = rdKey(n), g = RD_G[road.target];
+  let intro = null, cards = [], qs = [];
+  if(n.t === "L"){
+    const l = road.lessons[n.i]; if(!l || l.st !== "ready"){ pdfToast("이 레슨은 아직 준비 중이에요"); return; }
+    intro = { tag: (n.d + 1) + "일차 · 레슨", title: l.title || ("레슨 " + (n.i + 1)), summary: l.summary || "", points: l.points || [], keys: rdKeyLines(l), pages: l.pages || "" };
+    const unk = new Set(l.unknownC || []), allC = rdLessonCards(road, n.i);
+    cards = allC.filter(c=> unk.has(c.key)).concat(shuffle(allC.filter(c=> !unk.has(c.key)))).slice(0, g.cards);
+    qs = shuffle(rdLessonQs(road, n.i)).slice(0, g.q);
+  } else {
+    const scope = rdScope(road, n), allQ = scope.flatMap(i=> rdLessonQs(road, i));
+    const wrong = new Set(), unk = new Set();
+    scope.forEach(i=>{ (road.lessons[i].wrongQ || []).forEach(k=> wrong.add(k)); (road.lessons[i].unknownC || []).forEach(k=> unk.add(k)); });
+    const W = allQ.filter(q=> wrong.has(q.key)), rest = shuffle(allQ.filter(q=> !wrong.has(q.key)));
+    const unkCards = ()=> scope.flatMap(i=> rdLessonCards(road, i)).filter(c=> unk.has(c.key));
+    if(n.t === "M") qs = shuffle(allQ).slice(0, 20);
+    else if(n.t === "W") qs = shuffle(W).slice(0, 30);
+    else if(n.t === "C") cards = shuffle(unkCards()).slice(0, 30);
+    else {
+      const cap = n.t === "F" ? 20 : 10, min = n.t === "F" ? 12 : 6;
+      qs = shuffle(W).slice(0, cap); if(qs.length < min) qs = qs.concat(rest.slice(0, min - qs.length));
+      cards = shuffle(unkCards()).slice(0, n.t === "F" ? 15 : 10);
+      intro = { tag: n.t === "F" ? "마지막 날" : (n.d + 1) + "일차", title: rdNodeTitle(road, n), pages: "",
+        summary: (W.length ? (n.t === "R" ? "이날 배운 데서 틀린 문제 " : "지금까지 틀린 문제 ") + W.length + "개 중에서 골라" : "틀린 문제가 없어서 배운 데서 골고루 섞어") + " 다시 풀어요." + (cards.length ? " 헷갈린다고 한 카드 " + cards.length + "장도 다시 봐요." : ""), points: [], keys: "" };
+    }
+  }
+  if(!qs.length && !cards.length){ pdfToast(n.t === "W" ? "틀린 문제가 없어요 👍" : n.t === "C" ? "헷갈린 카드가 없어요 👍" : "아직 준비된 레슨이 없어요"); return; }
+  rdRun = { id: road.id, key, n, stage: intro ? "intro" : (cards.length ? "cards" : "quiz"), intro, cards, cq: cards.map((_, i)=> i), flipped:false, unknown:new Set(), cRetry:new Set(),
+    qs, qq: qs.map((_, i)=> i), order: qs.map(q=> q.fixed ? q.choices.map((_, j)=> j) : shuffle(q.choices.map((_, j)=> j))), picked:-1, checked:false, first:{}, qRetry:new Set(), steps:0, t0: Date.now() };
+  document.body.classList.add("rd-focus");
+  rdRender();
+}
+function rdClose(){ rdRun = null; const el = document.getElementById("rdLesson"); if(el) el.remove(); document.body.classList.remove("rd-focus"); document.querySelectorAll(".rd-conf").forEach(x=> x.remove()); }
+window.__rdClose = ()=>{ if(rdRun) rdClose(); };
+function rdBuzz(p){ try{ if(navigator.vibrate) navigator.vibrate(p); }catch(e){} }
+function rdConfetti(){
+  const cs = ["#58C141","#FFC21A","#2F9CF0","#F2608F","#A86BF2","#FF9F1C"];
+  for(let i = 0; i < 46; i++){ const s = document.createElement("i"); s.className = "rd-conf";
+    s.style.left = (Math.random() * 100) + "vw"; s.style.background = cs[i % cs.length]; s.style.animationDuration = (1.6 + Math.random() * 1.6) + "s"; s.style.animationDelay = (Math.random() * .5) + "s";
+    s.style.transform = "rotate(" + (Math.random() * 360) + "deg)"; document.body.appendChild(s); setTimeout(()=> s.remove(), 3800); }
+}
+function rdRender(){
+  const R = rdRun;
+  let el = document.getElementById("rdLesson");
+  if(!R){ if(el) el.remove(); return; }
+  if(!el){ el = document.createElement("div"); el.id = "rdLesson"; el.className = "rdl"; document.body.appendChild(el); }
+  const road = rdGet(R.id), [c1, c2] = rdColor(R.n.d), CIR = ["①","②","③","④","⑤","⑥"];
+  const remain = (R.stage === "intro" ? R.cards.length + R.qs.length : R.stage === "cards" ? R.cq.length + R.qq.length : R.stage === "quiz" ? R.qq.length : 0);
+  const pct = R.stage === "done" ? 100 : Math.round(R.steps / Math.max(1, R.steps + remain) * 100);
+  let body = "", foot = "", footCls = "";
+  if(R.stage === "intro"){
+    const I = R.intro;
+    body = '<div class="rd-q">' + rdMascot("", "sm") + '<div class="rd-bubble">' + (R.n.t === "L" ? "이번엔 <b>" + escapeHtml(I.title) + "</b> 배워 볼까요?" : "복습 시간! 틀린 것만 콕 집어서 다시 봐요 💪") + '</div></div>' +
+      '<span class="rdl-tag" style="--c:' + c1 + '">' + escapeHtml(I.tag) + '</span><div class="rdl-h">' + escapeHtml(I.title) + '</div>' +
+      (I.summary ? '<p class="rdl-sum">' + escapeHtml(I.summary) + '</p>' : '') +
+      (I.points.length ? '<ul class="rdl-pts">' + I.points.map(p=> '<li>' + escapeHtml(p) + '</li>').join("") + '</ul>' : '') +
+      (I.keys ? '<div class="rdl-keys"><div class="rdl-kh">📒 개념 노트 핵심 줄</div>' + I.keys + '</div>' : '') +
+      '<p class="rdl-meta">' + [I.pages ? "📄 " + escapeHtml(I.pages) : "", R.cards.length ? "🃏 카드 " + R.cards.length + "장" : "", R.qs.length ? "✏️ 문제 " + R.qs.length + "개" : ""].filter(Boolean).join(" · ") + '</p>';
+    foot = '<button type="button" class="rd-btn" id="rdlGo">' + (R.cards.length ? "카드로 외우기 시작" : "문제 풀기 시작") + '</button>';
+  } else if(R.stage === "cards"){
+    const ci = R.cq[0], c = R.cards[ci], again = R.cRetry.has(ci);
+    body = '<span class="rdl-tag" style="--c:#A86BF2">플래시카드 · ' + R.cq.length + '장 남음' + (again ? ' · 다시 보기' : '') + '</span>' +
+      '<div class="rdl-fc' + (R.flipped ? ' flip' : '') + '" id="rdlFc"><div class="rdl-fc-in"><div class="rdl-face front"><span class="lbl">앞면</span><div class="in">' + c.f + '</div></div><div class="rdl-face back"><span class="lbl">정답</span><div class="in">' + c.b + '</div></div></div></div>' +
+      '<p class="rdl-hint">' + (R.flipped ? "알았던 거면 ‘알아요’, 헷갈렸으면 ‘몰라요’ — 몰라요 카드는 복습 때 또 나와요" : "먼저 답을 떠올려 보고, 카드를 눌러 뒤집어 보세요") + '</p>';
+    foot = R.flipped ? '<div class="rdl-two"><button type="button" class="rd-btn red" id="rdlNo">😵 몰라요</button><button type="button" class="rd-btn" id="rdlYes">😎 알아요</button></div>'
+      : '<button type="button" class="rd-btn blue" id="rdlFlip">뒤집기</button>';
+  } else if(R.stage === "quiz"){
+    const qi = R.qq[0], q = R.qs[qi], ord = R.order[qi], cDisp = ord.indexOf(q.correct), again = R.qRetry.has(qi);
+    const done = Object.keys(R.first).length + (qi in R.first ? 0 : 1);
+    body = '<span class="rdl-tag" style="--c:' + (again ? "#F2545B" : c1) + '">' + (again ? "다시 도전" : "문제 · " + Math.min(done, R.qs.length) + "/" + R.qs.length) + '</span>' +
+      '<div class="rdl-q">' + q.q + '</div><div class="rdl-chs">' +
+      ord.map((oi, di)=>{ let cls = ""; if(R.checked){ if(di === cDisp) cls = " right"; else if(di === R.picked) cls = " wrong"; } else if(di === R.picked) cls = " on";
+        return '<button type="button" class="rdl-ch' + cls + '" data-rdl-ch="' + di + '"' + (R.checked ? " disabled" : "") + '><span class="n">' + (CIR[di] || di + 1) + '</span><span>' + q.choices[oi] + '</span></button>'; }).join("") + '</div>';
+    if(R.checked){
+      const ok = R.picked === cDisp; footCls = ok ? "ok" : "bad";
+      foot = '<div class="rdl-fb"><span class="ic">' + (ok ? "🎉" : "😢") + '</span><div><b>' + (ok ? ["정답이에요!","완벽해요!","좋아요!","바로 그거예요!"][qi % 4] : "아쉬워요! 정답은 " + (CIR[cDisp] || "") ) + '</b>' +
+        (!ok ? '<p class="ans">' + q.choices[q.correct] + '</p>' : '') + (q.explain ? '<p>' + q.explain + '</p>' : '') + (!ok && !again ? '<p class="re">이 문제는 레슨 끝에 한 번 더 나와요.</p>' : '') + '</div></div>' +
+        '<button type="button" class="rd-btn' + (ok ? '' : ' red') + '" id="rdlNext">계속</button>';
+    } else foot = '<button type="button" class="rd-btn" id="rdlCheck"' + (R.picked < 0 ? ' disabled' : '') + '>확인</button>';
+  } else {
+    const S = R.res, need = RD_G[road.target].acc;
+    const msg = !S.nq ? "카드 복습 끝! 헷갈린 카드는 계속 따라다닐 거예요 😎" : S.acc >= need ? "목표 " + road.target + " 페이스예요! 이대로 가요 🔥" : "목표 " + road.target + "엔 " + need + "%가 필요해요. 틀린 건 복습 노드에서 다시 나와요!";
+    body = '<div class="rdl-done">' + rdMascot("happy", "jump") + '<h2>' + (R.n.t === "L" ? "레슨 완료!" : R.n.t === "M" ? "실전 연습 끝!" : "복습 완료!") + '</h2>' +
+      '<div class="rdl-tiles"><div class="rdl-tile" style="--tc:#E0A100"><small>얻은 XP</small><b>⭐ ' + S.xp + '</b></div>' +
+      '<div class="rdl-tile" style="--tc:#58C141"><small>정답률</small><b>' + (S.nq ? S.acc + "%" : "—") + '</b></div>' +
+      '<div class="rdl-tile" style="--tc:#2F9CF0"><small>걸린 시간</small><b>' + Math.floor(S.sec / 60) + ":" + String(S.sec % 60).padStart(2, "0") + '</b></div></div>' +
+      '<p class="rdl-msg">' + msg + '</p>' + (road.streak.n > 1 ? '<p class="rdl-streak">🔥 ' + road.streak.n + '일 연속 공부 중!</p>' : '') + '</div>';
+    foot = '<button type="button" class="rd-btn" id="rdlEnd">계속하기</button>';
+  }
+  const vk = R.stage + ":" + (R.stage === "quiz" ? R.qq[0] : R.stage === "cards" ? R.cq[0] : ""), ob = document.getElementById("rdlBody"), keep = ob && el.dataset.vk === vk ? ob.scrollTop : 0;
+  el.dataset.vk = vk;
+  el.style.setProperty("--c", c1); el.style.setProperty("--c2", c2);
+  el.innerHTML = '<div class="rdl-top"><button type="button" class="rdl-x" id="rdlX" aria-label="그만하기">✕</button><div class="rdl-bar"><i style="width:' + pct + '%"></i></div><span class="rdl-xp">⭐ ' + (road.xp || 0) + '</span></div>' +
+    '<div class="rdl-body" id="rdlBody">' + body + '</div><div class="rdl-foot ' + footCls + '"><div class="rdl-foot-in">' + foot + '</div></div>';
+  const $ = id=> document.getElementById(id);
+  if(keep) $("rdlBody").scrollTop = keep;
+  $("rdlX").onclick = ()=>{ if(R.stage === "done" || R.steps === 0 || confirm("그만할까요? 이번 레슨 기록은 저장되지 않아요.")){ const fin = R.stage === "done"; rdClose(); if(fin){ rdScrollCur = true; } renderRoad(); } };
+  if($("rdlGo")) $("rdlGo").onclick = ()=>{ R.stage = R.cards.length ? "cards" : "quiz"; rdRender(); };
+  if($("rdlFc")) $("rdlFc").onclick = ()=>{ if(!R.flipped){ R.flipped = true; rdRender(); } else $("rdlFc").classList.toggle("flip"); };
+  if($("rdlFlip")) $("rdlFlip").onclick = ()=>{ R.flipped = true; rdRender(); };
+  const cardNext = know=>{
+    const ci = R.cq.shift(); R.steps++;
+    if(!know){ R.unknown.add(R.cards[ci].key); if(!R.cRetry.has(ci)){ R.cRetry.add(ci); R.cq.push(ci); } rdBuzz(40); }
+    else if(R.cRetry.has(ci)) { /* 다시 봤을 때 알면 그대로 '헷갈린 카드'로 남겨 둔다 */ }
+    R.flipped = false;
+    if(!R.cq.length) R.stage = R.qs.length ? "quiz" : "fin";
+    if(R.stage === "fin") rdFinish(); else rdRender();
+  };
+  if($("rdlNo")) $("rdlNo").onclick = ()=> cardNext(false);
+  if($("rdlYes")) $("rdlYes").onclick = ()=> cardNext(true);
+  el.querySelectorAll("[data-rdl-ch]").forEach(b=> b.onclick = ()=>{ if(R.checked) return; R.picked = +b.dataset.rdlCh;
+    el.querySelectorAll("[data-rdl-ch]").forEach(x=> x.classList.toggle("on", x === b)); const ck = $("rdlCheck"); if(ck) ck.disabled = false; });
+  if($("rdlCheck")) $("rdlCheck").onclick = ()=>{
+    if(R.picked < 0) return;
+    const qi = R.qq[0], q = R.qs[qi], ok = R.order[qi].indexOf(q.correct) === R.picked;
+    if(!(qi in R.first)) R.first[qi] = ok;
+    R.checked = true; rdBuzz(ok ? 15 : [50, 40, 50]); rdRender();
+  };
+  if($("rdlNext")) $("rdlNext").onclick = ()=>{
+    const qi = R.qq.shift(), q = R.qs[qi], ok = R.order[qi].indexOf(q.correct) === R.picked;
+    R.steps++;
+    if(!ok && !R.qRetry.has(qi)){ R.qRetry.add(qi); R.qq.push(qi); }
+    R.picked = -1; R.checked = false;
+    if(!R.qq.length) rdFinish(); else { rdRender(); const b = $("rdlBody"); if(b) b.scrollTop = 0; }
+  };
+  if($("rdlEnd")) $("rdlEnd").onclick = ()=>{ rdClose(); rdPop = null; rdScrollCur = true; renderRoad(); };
+}
+function rdFinish(){
+  const R = rdRun, road = rdGet(R.id);
+  const nq = R.qs.length, c = R.qs.filter((_, i)=> R.first[i] === true).length, acc = nq ? Math.round(c / nq * 100) : 100;
+  const xp = 10 + c * 2 + (nq && c === nq ? 5 : 0) + (R.cards.length ? 3 : 0);
+  const byL = {};
+  R.qs.forEach((q, i)=>{ const L = byL[q.li] || (byL[q.li] = { c:0, n:0, wrong:[], right:[] }); L.n++; if(R.first[i]){ L.c++; L.right.push(q.key); } else L.wrong.push(q.key); });
+  Object.keys(byL).forEach(li=>{ const l = road.lessons[li], s = byL[li]; if(!l) return;
+    l.sc = l.sc || { c:0, n:0 }; l.sc.c += s.c; l.sc.n += s.n;
+    const w = new Set(l.wrongQ || []); s.right.forEach(k=> w.delete(k)); s.wrong.forEach(k=> w.add(k)); l.wrongQ = [...w]; });
+  R.cards.forEach(cd=>{ const l = road.lessons[+cd.key.split(":")[0]]; if(!l) return; const u = new Set(l.unknownC || []); if(R.unknown.has(cd.key)) u.add(cd.key); else u.delete(cd.key); l.unknownC = [...u]; });
+  if(R.n.t === "L"){ const l = road.lessons[R.n.i]; l.tries = (l.tries || 0) + 1; l.last = acc; l.best = Math.max(l.best || 0, acc); }
+  if(["L","R","F","M"].includes(R.n.t)){ road.done[R.key] = true; road.nacc = road.nacc || {}; road.nacc[R.key] = acc; }
+  const today = rdYmd(), yest = rdAddDays(today, -1);
+  if(road.streak.last !== today){ road.streak.n = road.streak.last === yest ? road.streak.n + 1 : 1; road.streak.last = today; }
+  road.xp = (road.xp || 0) + xp; road.log = road.log || {}; road.log[today] = (road.log[today] || 0) + xp;
+  rdSave();
+  R.stage = "done"; R.res = { acc, xp, c, nq, sec: Math.round((Date.now() - R.t0) / 1000) };
+  rdRender(); rdConfetti(); rdBuzz([30, 60, 30]);
+}
+
+/* ---------- 화면 ---------- */
+function rdOpen(id){
+  const road = rdGet(id); if(!road) return;
+  rdCurId = id; rdScreen = "path"; rdPop = null; rdGuide = -1; rdScrollCur = true; renderRoad();
+  if(road.lessons.some(l=> l.st === "todo" || l.st === "gen") && !rdGenning.has(id)){
+    road.lessons.forEach(l=>{ if(l.st === "gen") l.st = "todo"; });
+    rdGenAll(road, null);
+  }
+}
+function rdBack(){
+  if(rdScreen === "setup"){ if(rdSetup && rdSetup.step > 0){ rdSetup.step--; renderRoad(); } else { rdScreen = "list"; renderRoad(); } }
+  else if(rdScreen === "gen"){ rdScreen = "list"; rdGenErr = ""; renderRoad(); }
+  else if(rdScreen === "stats"){ rdScreen = "path"; renderRoad(); }
+  else if(rdScreen === "path"){ if(rdPop){ rdPop = null; renderRoad(); } else { rdScreen = "list"; renderRoad(); } }
+  else goTab(window.__rdFrom && window.__rdFrom !== "road" ? window.__rdFrom : "home");
+  window.scrollTo(0, 0);
+}
+function renderRoad(){
+  const body = document.getElementById("rdBody"); if(!body) return;
+  rdLoad();
+  const tt = document.getElementById("rdTitle"), road = rdCurId ? rdGet(rdCurId) : null;
+  if((rdScreen === "path" || rdScreen === "stats") && !road) rdScreen = "list";
+  if(tt) tt.textContent = rdScreen === "path" && road ? road.title : rdScreen === "stats" ? "강점·약점 분석" : rdScreen === "setup" ? "새 로드맵 만들기" : rdScreen === "gen" ? "로드맵 만드는 중" : "공부 로드맵";
+  if(rdScreen === "setup") body.innerHTML = rdSetupHtml();
+  else if(rdScreen === "gen") body.innerHTML = rdGenHtml();
+  else if(rdScreen === "path") body.innerHTML = rdPathHtml(road);
+  else if(rdScreen === "stats") body.innerHTML = rdStatsHtml(road);
+  else body.innerHTML = rdListHtml();
+  rdBind(body, road);
+  if(rdScreen === "path" && rdScrollCur){ rdScrollCur = false; requestAnimationFrame(()=>{ const c = body.querySelector(".rd-node.is-cur, .rd-end"); if(c) c.scrollIntoView({ block:"center" }); }); }
+}
+function rdListHtml(){
+  const roads = rdLoad();
+  return '<div class="rd-hero' + (roads.length ? ' small' : '') + '">' + rdMascot("", "bob") + '<h3>시험날까지, 하루씩 한 칸씩</h3>' +
+    '<p>수업 자료(PDF·PPT·사진·한글)나 서익닷컴 과목을 고르고, 시험 날짜와 목표 성적만 정하면 매일 할 레슨·카드·문제를 길처럼 깔아 줘요.</p></div>' +
+    '<button type="button" class="rd-btn" id="rdNew">＋ 새 로드맵 만들기</button>' +
+    (roads.length ? '<div class="rd-list">' + roads.map(r=>{
+      const p = rdProgress(r), [c1, c2] = rdColor(0), gen = r.lessons.some(l=> l.st === "todo" || l.st === "gen");
+      return '<div class="rd-item" data-rd-open="' + r.id + '"><span class="rd-gbadge" style="--c:' + c1 + ';--c2:' + c2 + '">' + escapeHtml(r.target) + '</span><span class="rd-it"><b>' + escapeHtml(r.title) + '</b>' +
+        '<small>' + rdDday(r) + ' · ' + fmtDay(r.exam) + ' 시험 · 레슨 ' + r.lessons.length + '개' + (gen ? ' · 만드는 중…' : '') + (r.streak && r.streak.n ? ' · 🔥' + r.streak.n : '') + '</small>' +
+        '<span class="rd-pbar sm"><i style="width:' + p + '%"></i></span></span><button type="button" class="rd-del" data-rd-del="' + r.id + '" aria-label="삭제">✕</button></div>'; }).join("") + '</div>' : '') +
+    '<p class="st-note" style="margin-top:16px">로드맵은 이 기기에 저장돼요. AI가 만든 카드·문제는 틀릴 수 있으니 교과서랑 같이 봐 주세요.</p>';
+}
+function rdSchedFor(sid, name){
+  const out = [];
+  const K = x=> String(x || "").replace(/[^가-힣]/g, ""), nk = K(name);
+  (EXAM_SCHEDULE || []).forEach(d=> d.items.forEach(it=>{ const ik = K(it.name);
+    if(dayDiff(d.date) >= 0 && ((!sid && !name) || (sid && it.sid === sid) || (nk && ik && (ik.includes(nk) || nk.includes(ik))))) out.push({ date:d.date, name:it.name }); }));
+  return out;
+}
+function rdSetupHtml(){
+  const S = rdSetup, steps = '<div class="rd-steps">' + [0,1,2].map(i=> '<i class="' + (i <= S.step ? 'on' : '') + '"></i>').join("") + '</div>';
+  const ask = t=> '<div class="rd-q">' + rdMascot("", "sm") + '<div class="rd-bubble">' + t + '</div></div>';
+  if(S.step === 0){
+    const subjOpts = ['<option value="">과목 (선택)</option>'].concat(FINAL_SUBJECTS.map(s=> '<option' + (S.subj === s.name ? ' selected' : '') + '>' + escapeHtml(s.name) + '</option>'), ['<option' + (S.subj === "기타" ? ' selected' : '') + '>기타</option>']).join("");
+    const ok = S.src === "file" ? S.files.length > 0 : S.src === "subj" ? !!S.sid : false;
+    return steps + ask("무엇으로 공부할까요?") +
+      '<button type="button" class="rd-opt' + (S.src === "file" ? ' on' : '') + '" data-rd-src="file"><b>📄</b><span><strong>내 수업 자료 올리기</strong><small>PDF · PPT(pptx) · 사진 · 한글(hwpx) · 워드 — 슬라이드 100장 넘어도 돼요</small></span></button>' +
+      (S.src === "file" ? '<div class="rd-sub"><label class="ag-drop"><input type="file" id="rdFile" multiple accept=".pdf,.pptx,.docx,.hwpx,image/*,.txt,.md" hidden><b>＋ 파일 고르기</b>여러 개 한 번에 올려도 돼요</label>' +
+        (S.files.length ? '<ul class="ag-files">' + S.files.map((f, i)=> '<li>• ' + escapeHtml(f.name) + ' <small>(' + Math.max(1, Math.round(f.size / 1024)) + 'KB)</small> <button type="button" class="ag-pill" style="padding:2px 8px" data-rd-rm="' + i + '">빼기</button></li>').join("") + '</ul>' : '') +
+        '<div class="ag-row"><span>과목</span><select id="rdSubjSel">' + subjOpts + '</select></div>' +
+        '<div class="ag-row"><span>이름</span><input type="text" id="rdName" maxlength="40" placeholder="(선택) 예: 통합과학 산과 염기" value="' + escapeHtml(S.title) + '"></div></div>' : '') +
+      '<button type="button" class="rd-opt' + (S.src === "subj" ? ' on' : '') + '" data-rd-src="subj"><b>📚</b><span><strong>서익닷컴 과목으로</strong><small>이미 있는 개념 노트·문제로 바로 만들어요 (기다릴 필요 없음)</small></span></button>' +
+      (S.src === "subj" ? '<div class="rd-sub rd-subjs">' + rdSubjList().map(s=> '<button type="button" class="ag-pill' + (S.sid === s.id ? ' on' : '') + '" data-rd-sid="' + s.id + '">' + escapeHtml(s.name) + '</button>').join("") + '</div>' : '') +
+      '<button type="button" class="rd-btn" id="rdNext"' + (ok ? '' : ' disabled') + '>계속</button>';
+  }
+  if(S.step === 1){
+    const today = rdYmd(), [cy, cm] = S.cal.split("-").map(Number), first = new Date(cy, cm - 1, 1), nd = new Date(cy, cm, 0).getDate();
+    const sched = rdSchedFor(S.src === "subj" ? S.sid : "", S.src === "file" ? S.subj : ""), allS = rdSchedFor("", "");
+    const exDays = new Set(allS.map(x=> x.date));
+    let g = '<div class="rd-cal-g">' + "일월화수목금토".split("").map((w, i)=> '<span class="dw' + (i === 0 ? ' sun' : '') + '">' + w + '</span>').join("") + '<span></span>'.repeat(first.getDay());
+    for(let d = 1; d <= nd; d++){
+      const ymd = cy + "-" + String(cm).padStart(2, "0") + "-" + String(d).padStart(2, "0"), past = ymd < today;
+      const cls = [ymd === today ? "today" : "", ymd === S.exam ? "sel" : "", S.exam && ymd > today && ymd < S.exam ? "range" : "", new Date(cy, cm - 1, d).getDay() === 0 ? "sun" : ""].filter(Boolean).join(" ");
+      g += '<button type="button" class="' + cls + '" data-rd-day="' + ymd + '"' + (past ? ' disabled' : '') + '>' + d + (exDays.has(ymd) ? '<i class="ex"></i>' : '') + '</button>';
+    }
+    g += '</div>';
+    const n = S.exam ? dayDiff(S.exam) : 0;
+    return steps + ask("시험이 언제예요?") +
+      (sched.length ? '<div class="rd-chips">' + sched.slice(0, 4).map(x=> '<button type="button" class="ag-pill' + (S.exam === x.date ? ' on' : '') + '" data-rd-day="' + x.date + '">' + fmtDay(x.date) + ' ' + escapeHtml(x.name) + '</button>').join("") + '</div>' : '') +
+      '<div class="rd-cal"><div class="rd-cal-h"><button type="button" data-rd-mon="-1" aria-label="이전 달">‹</button><span>' + cy + '년 ' + cm + '월</span><button type="button" data-rd-mon="1" aria-label="다음 달">›</button></div>' + g + '</div>' +
+      '<div class="rd-dd">' + (S.exam ? fmtDay(S.exam) + ' 시험 · <em>' + (n ? 'D-' + n : 'D-DAY') + '</em><small>오늘부터 ' + Math.max(1, Math.min(30, n)) + '일 동안 공부 길을 깔아요' + (n >= 3 ? ' (마지막 날은 총복습)' : '') + '</small>' : '날짜를 눌러 주세요') + '</div>' +
+      '<button type="button" class="rd-btn" id="rdNext"' + (S.exam ? '' : ' disabled') + '>계속</button>';
+  }
+  const P = rdGradeParts(S);
+  return steps + ask("목표 성적은 몇이에요?") +
+    '<div class="rd-grade"><div class="big" id="rdBig" style="--gc:' + P.gc + ';--gc2:' + P.gc2 + '">' + P.gr + '</div>' +
+    '<input type="range" class="rd-range" id="rdGrade" min="0" max="4" step="1" value="' + S.target + '" style="--p:' + (S.target * 25) + '%">' +
+    '<div class="rd-range-l" id="rdGl">' + RD_GRADES.map((x, i)=> '<b class="' + (i === S.target ? 'on' : '') + '" data-rd-g="' + i + '">' + x + '</b>').join("") + '</div></div>' +
+    '<div class="rd-gline" id="rdGline">' + P.line + '</div>' +
+    '<button type="button" class="rd-btn" id="rdMake">🚀 로드맵 만들기</button>';
+}
+function rdGradeParts(S){
+  const gr = RD_GRADES[S.target], G = RD_G[gr], C = [["#9AA3B2","#7A8394"],["#2F9CF0","#1C77C0"],["#18B0A0","#0E8679"],["#58C141","#3F9A2C"],["#FFB020","#D48A00"]][S.target];
+  const n = Math.max(1, Math.min(30, dayDiff(S.exam)));
+  return { gr, gc:C[0], gc2:C[1], line: '<b>' + gr + ' 목표 플랜</b><br>• ' + G.line + '<br>• ' + (S.src === "subj" ? (G.level === "hard" ? "심화 세트까지 넣어요" : "기본 세트 위주로 넣어요") : (G.level === "hard" ? "AI가 응용·함정 문제까지 섞어 만들어요" : "AI가 핵심 개념 확인 문제로 만들어요")) +
+    '<br>• ' + n + '일 동안 매일 레슨 → 그날 복습' + (n >= 3 ? ' → 마지막 날 총복습·실전 연습' : ' → 총복습·실전 연습') + '<br>• 처음 푼 답 정답률 ' + G.acc + '% 넘기면 목표 페이스' };
+}
+function rdGenHtml(){
+  const r = rdGenRoad;
+  if(rdGenErr) return '<div class="rd-gen">' + rdMascot("sad", "") + '<h3>앗, 문제가 생겼어요</h3><p class="ag-msg err">' + escapeHtml(rdGenErr) + '</p>' +
+    (rdSetup ? '<button type="button" class="rd-btn" id="rdRetry">다시 해 보기</button>' : '') + '<button type="button" class="rd-btn ghost" id="rdToList">돌아가기</button></div>';
+  if(!r || !r.lessons.length) return '<div class="rd-gen">' + rdMascot("", "bob") + '<h3>자료를 읽고 있어요</h3><p class="ag-msg" id="rdGenMsg">' + escapeHtml(rdGenMsg) + '</p><div class="rd-pbar"><i class="rd-indet"></i></div></div>';
+  const k = r.lessons.filter(l=> l.st === "ready").length, N = r.lessons.length;
+  return '<div class="rd-gen">' + rdMascot("", "bob") + '<h3>AI가 공부 길을 깔고 있어요</h3><p class="ag-msg">레슨 ' + N + '개 중 ' + k + '개 완성 · 레슨 하나에 20~40초쯤 걸려요</p>' +
+    '<div class="rd-pbar"><i style="width:' + Math.round(k / N * 100) + '%"></i></div><ul class="rd-genl">' +
+    r.lessons.map((l, i)=> '<li class="' + l.st + '"><span>' + (l.st === "ready" ? "✓" : l.st === "fail" ? "!" : l.st === "gen" ? RD_IC.spin : "·") + '</span><b>' + escapeHtml(l.title || ("레슨 " + (i + 1))) + '</b><small>' + escapeHtml(l.pages || "") + (l.st === "fail" ? " · " + escapeHtml(l.err || "") : "") + '</small></li>').join("") + '</ul>' +
+    (k ? '<button type="button" class="rd-btn" id="rdGoPath">준비된 레슨부터 시작하기</button>' : '') +
+    '<p class="st-note">다른 화면에 가도 계속 만들어요. 앱을 끄면 멈추지만, 다시 이 로드맵을 열면 이어서 만들어요.</p></div>';
+}
+function rdPathHtml(road){
+  const nodes = rdNodes(road), cur = rdCurIdx(road, nodes), today = rdYmd(), p = rdProgress(road);
+  let html = '<div class="rd-top"><span class="rd-chip">📅 ' + rdDday(road) + '</span><span class="rd-chip fire">🔥 ' + ((road.streak && road.streak.last >= rdAddDays(today, -1)) ? road.streak.n : 0) + '</span><span class="rd-chip xp">⭐ ' + (road.xp || 0) + '</span><span class="rd-chip goal">🎯 ' + escapeHtml(road.target) + '</span>' +
+    '<button type="button" class="rd-chip btn" id="rdStats">📊 분석</button></div><div class="rd-pbar"><i style="width:' + p + '%"></i></div><div class="rd-plab">진도 ' + p + '% · 레슨 ' + road.lessons.length + '개</div>';
+  let g = 0;
+  road.days.forEach((dy, d)=>{
+    const [c1, c2] = rdColor(d), isToday = dy.date === today, Ls = dy.nodes.filter(n=> n.t === "L").map(n=> road.lessons[n.i]);
+    const title = Ls.length ? (Ls[0].title || Ls[0].pages || "레슨 " + (dy.nodes[0].i + 1)) + (Ls.length > 1 ? " 외 " + (Ls.length - 1) + "개" : "") : dy.nodes.some(n=> n.t === "F") ? "총복습 · 실전 연습" : "복습 데이";
+    html += '<div class="rd-banner" style="--c:' + c1 + ';--c2:' + c2 + '"><div><small>' + (d + 1) + '일차 · ' + fmtDay(dy.date) + (isToday ? '<span class="tdy">오늘</span>' : '') + '</small><b>' + escapeHtml(title) + '</b></div>' +
+      (Ls.length ? '<button type="button" data-rd-guide="' + d + '">' + RD_IC.book + ' 개념</button>' : '') + '</div>';
+    if(rdGuide === d) html += '<div class="rd-guide">' + dy.nodes.filter(n=> n.t === "L").map(n=>{ const l = road.lessons[n.i];
+      return '<div class="rd-gitem"><b>' + escapeHtml(l.title || ("레슨 " + (n.i + 1))) + '</b>' + (l.pages ? '<small>' + escapeHtml(l.pages) + '</small>' : '') + (l.summary ? '<p>' + escapeHtml(l.summary) + '</p>' : '') +
+        ((l.points || []).length ? '<ul>' + l.points.map(x=> '<li>' + escapeHtml(x) + '</li>').join("") + '</ul>' : '') + (l.ref ? rdKeyLines(l) : '') + (l.st !== "ready" ? '<p class="st-note">아직 만드는 중이에요</p>' : '') + '</div>'; }).join("") + '</div>';
+    const dayNodes = dy.nodes.map(n=> Object.assign({ d }, n));
+    let mIdx = -1, mOff = 0;
+    dayNodes.forEach((n, k)=>{ const o = RD_OFF[(g + k) % RD_OFF.length]; if(Math.abs(o) > Math.abs(mOff) && k > 0){ mOff = o; mIdx = k; } });
+    if(mIdx < 0 && dayNodes.length > 1){ mIdx = 1; mOff = RD_OFF[(g + 1) % RD_OFF.length] || 46; }
+    const dayDone = dayNodes.every(n=> road.done[rdKey(n)]);
+    html += '<div class="rd-path">';
+    dayNodes.forEach((n, k)=>{
+      const gi = nodes.findIndex(x=> rdKey(x) === rdKey(n)), key = rdKey(n), x = RD_OFF[g % RD_OFF.length]; g++;
+      const l = n.t === "L" ? road.lessons[n.i] : null, done = !!road.done[key], isCur = gi === cur, locked = gi > cur;
+      let st = done ? "is-done" : isCur ? "is-cur" : "is-lock", ic;
+      if(l && l.st !== "ready" && !done){ st += l.st === "fail" ? " is-fail" : " is-gen"; ic = l.st === "fail" ? '<b class="rd-bang">!</b>' : RD_IC.spin; }
+      else if(locked) ic = RD_IC.lock;
+      else if(done) ic = (n.t === "L" && l && l.best === 100) ? RD_IC.crown : RD_IC.check;
+      else ic = n.t === "L" ? RD_IC.star : n.t === "R" ? RD_IC.dumb : n.t === "F" ? RD_IC.trophy : RD_IC.flag;
+      if(done && l && l.best === 100) st += " is-gold";
+      html += '<div class="rd-row" style="--x:' + x + 'px;--c:' + c1 + ';--c2:' + c2 + '">' + (isCur && !(l && l.st !== "ready") ? '<span class="rd-startb">' + (gi === 0 ? "시작!" : "여기부터") + '</span>' : '') +
+        '<button type="button" class="rd-node ' + st + (n.t !== "L" ? " t-" + n.t : "") + '" style="--c:' + c1 + ';--c2:' + c2 + '" data-rd-node="' + key + '" aria-label="' + escapeHtml(rdNodeTitle(road, n)) + '">' + ic + '</button>' +
+        (k === mIdx ? '<span class="rd-pm" style="' + (mOff >= 0 ? 'left:2%' : 'right:2%') + '">' + rdMascot(dayDone ? "happy" : "", "") + '</span>' : '') + '</div>';
+      if(rdPop === key) html += rdPopHtml(road, n, { done, isCur, locked, x, c1, c2 });
+    });
+    html += '</div>';
+  });
+  const all = cur >= nodes.length;
+  html += '<div class="rd-end' + (all ? ' fin' : '') + '">' + (all ? rdMascot("happy", "jump") + '<b>로드맵 완주! 🏆</b><small>시험 잘 봐요! 틀린 문제는 📊 분석에서 다시 풀 수 있어요</small>' : '<span class="rd-flag">🏁</span><b>' + fmtDay(road.exam) + ' 시험</b><small>' + rdDday(road) + '</small>') + '</div>';
+  return html;
+}
+function rdPopHtml(road, n, o){
+  const l = n.t === "L" ? road.lessons[n.i] : null, g = RD_G[road.target], key = rdKey(n), acc = road.nacc && road.nacc[key];
+  const st = 'style="--x:' + o.x + 'px;--c:' + o.c1 + ';--c2:' + o.c2 + '"';
+  if(l && l.st !== "ready") return '<div class="rd-pop" ' + st + '><h5>' + escapeHtml(l.title || ("레슨 " + (n.i + 1))) + '</h5><p>' + escapeHtml(l.pages || "") + '<br>' + (l.st === "fail" ? "만들기 실패: " + escapeHtml(l.err || "") : "AI가 이 레슨을 만드는 중이에요…") + '</p>' +
+    (l.st === "fail" ? (l.chunk ? '<button type="button" data-rd-regen="' + n.i + '">다시 만들기</button>' : '') + '<button type="button" class="sub" data-rd-skip="' + key + '">이 레슨 건너뛰기</button>' : '') + '</div>';
+  let meta;
+  if(n.t === "L") meta = [l.pages, "카드 " + Math.min(g.cards, rdLessonCards(road, n.i).length) + "장 · 문제 " + Math.min(g.q, rdLessonQs(road, n.i).length) + "개", l.best != null ? "최고 " + l.best + "%" : ""].filter(Boolean).map(escapeHtml).join("<br>");
+  else meta = n.t === "R" ? "오늘 배운 데서 틀린 문제·헷갈린 카드를 다시 봐요" : n.t === "F" ? "지금까지 틀린 문제 전부 + 헷갈린 카드" : "배운 범위에서 20문제를 섞어 풀어요";
+  if(o.locked) return '<div class="rd-pop lock" ' + st + '><h5>' + escapeHtml(rdNodeTitle(road, n)) + '</h5><p>' + meta + '<br>🔒 앞 단계를 끝내면 열려요</p><button type="button" class="sub" data-rd-go="' + key + '">그래도 지금 열기</button></div>';
+  return '<div class="rd-pop" ' + st + '><h5>' + escapeHtml(rdNodeTitle(road, n)) + '</h5><p>' + meta + (acc != null && n.t !== "L" ? "<br>지난번 " + acc + "%" : "") + '</p><button type="button" data-rd-go="' + key + '">' + (o.done ? "다시 하기 +XP" : "시작하기 +10 XP") + '</button></div>';
+}
+function rdStatsHtml(road){
+  const L = road.lessons.map((l, i)=> ({ i, l, acc: l.sc && l.sc.n ? Math.round(l.sc.c / l.sc.n * 100) : null, unk: (l.unknownC || []).length, wr: (l.wrongQ || []).length }));
+  const tried = L.filter(x=> x.acc !== null), C = tried.reduce((a, x)=> a + x.l.sc.c, 0), N = tried.reduce((a, x)=> a + x.l.sc.n, 0);
+  const acc = N ? Math.round(C / N * 100) : 0, need = RD_G[road.target].acc, pred = N ? rdGradeOf(acc) : "—";
+  const wrongN = L.reduce((a, x)=> a + x.wr, 0), unkN = L.reduce((a, x)=> a + x.unk, 0);
+  let h = '<div class="rd-sum"><div class="rdl-tile" style="--tc:#58C141"><small>진도</small><b>' + rdProgress(road) + '%</b></div><div class="rdl-tile" style="--tc:#2F9CF0"><small>정답률</small><b>' + (N ? acc + "%" : "—") + '</b></div>' +
+    '<div class="rdl-tile" style="--tc:' + (N && acc >= need ? "#E0A100" : "#F2545B") + '"><small>예상 / 목표</small><b>' + pred + ' / ' + escapeHtml(road.target) + '</b></div></div>';
+  if(!tried.length) return h + '<div class="rd-sec rd-empty">' + rdMascot("", "sm") + '<p>레슨을 하나 이상 끝내면 어디가 강하고 어디가 약한지 보여 줄게요!</p></div>';
+  h += '<div class="rd-sec"><h4>' + (acc >= need ? "🎯 목표 " + road.target + " 페이스예요!" : "🎯 목표 " + road.target + "까지 정답률 " + (need - acc) + "%p 더") + '</h4><p class="rd-tip">' + (N < 20 ? "아직 푼 문제가 " + N + "개라 예상 성적은 대략이에요. " : "") + '처음 푼 답 기준 정답률이에요.</p>' +
+    tried.map(x=> '<div class="rd-bar" style="--bc:' + (x.acc >= 80 ? "#58C141" : x.acc >= 60 ? "#FF9F1C" : "#F2545B") + '"><span class="t">' + escapeHtml(x.l.title || ("레슨 " + (x.i + 1))) + '</span><i><em style="width:' + x.acc + '%"></em></i><span>' + x.acc + '%</span></div>').join("") + '</div>';
+  const strong = tried.filter(x=> x.acc >= 80).sort((a, b)=> b.acc - a.acc).slice(0, 5);
+  const weak = tried.filter(x=> x.acc < 70 || x.unk >= 3 || x.wr >= 3).sort((a, b)=> a.acc - b.acc).slice(0, 6);
+  const row = (x, btn)=> '<div class="rd-wk"><div class="t"><b>' + escapeHtml(x.l.title || ("레슨 " + (x.i + 1))) + '</b><small>정답률 ' + x.acc + '%' + (x.wr ? ' · 틀린 문제 ' + x.wr + '개' : '') + (x.unk ? ' · 헷갈린 카드 ' + x.unk + '장' : '') + '</small></div>' + (btn ? '<button type="button" data-rd-redo="' + x.i + '">다시 하기</button>' : '<span class="rd-ok">' + RD_IC.check + '</span>') + '</div>';
+  h += '<div class="rd-sec"><h4>💪 강점</h4>' + (strong.length ? strong.map(x=> row(x, false)).join("") : '<p class="rd-tip">아직 80% 넘긴 레슨이 없어요. 하나씩 만들어 가요!</p>') + '</div>';
+  h += '<div class="rd-sec"><h4>🩹 약점 — 여기부터 다시</h4>' + (weak.length ? weak.map(x=> row(x, true)).join("") : '<p class="rd-tip">눈에 띄는 약점이 없어요 👍</p>') +
+    '<div class="rd-two"><button type="button" class="rd-btn red" id="rdWrongAll"' + (wrongN ? '' : ' disabled') + '>틀린 문제만 (' + wrongN + ')</button><button type="button" class="rd-btn blue" id="rdUnkAll"' + (unkN ? '' : ' disabled') + '>헷갈린 카드만 (' + unkN + ')</button></div></div>';
+  h += '<div class="rd-sec"><h4>🤖 AI 코치 한마디</h4>' + (road.coach ? '<div class="rd-coach">' + escapeHtml(road.coach.text) + '</div><p class="rd-tip">' + fmtRepTime(road.coach.ts) + ' 분석</p>' : '<p class="rd-tip">지금까지 기록을 보고 강점·약점과 남은 기간 공부 순서를 짚어 줘요.</p>') +
+    '<button type="button" class="rd-btn ghost" id="rdCoach"' + (rdCoachBusy ? ' disabled' : '') + '>' + (rdCoachBusy ? "분석하는 중…" : road.coach ? "다시 분석하기" : "AI 분석 받기") + '</button></div>';
+  return h;
+}
+async function rdCoach(road){
+  if(rdCoachBusy) return; rdCoachBusy = true; renderRoad();
+  try{
+    const lines = road.lessons.map((l, i)=> (i + 1) + ". " + (l.title || "레슨") + " — " + (l.sc && l.sc.n ? Math.round(l.sc.c / l.sc.n * 100) + "% (" + l.sc.n + "문제)" : "아직 안 함") + ((l.unknownC || []).length ? ", 헷갈린 카드 " + l.unknownC.length + "장" : ""));
+    const wq = [], uc = [];
+    road.lessons.forEach((l, i)=>{ const Q = rdLessonQs(road, i), Cd = rdLessonCards(road, i);
+      (l.wrongQ || []).forEach(k=>{ const q = Q.find(x=> x.key === k); if(q && wq.length < 12) wq.push("- " + plainText(q.q).slice(0, 90) + " (정답: " + plainText(q.choices[q.correct]).slice(0, 40) + ")"); });
+      (l.unknownC || []).forEach(k=>{ const c = Cd.find(x=> x.key === k); if(c && uc.length < 10) uc.push("- " + plainText(c.f).slice(0, 70)); }); });
+    const ctx = ("[공부 로드맵] " + road.title + "\n[과목] " + (road.subj || "") + "\n[시험] " + road.exam + " (" + rdDday(road) + ")\n[목표 성적] " + road.target + " (정답률 " + RD_G[road.target].acc + "% 필요)\n[진도] " + rdProgress(road) + "%\n[레슨별 정답률]\n" + lines.join("\n") + "\n[틀린 문제]\n" + (wq.join("\n") || "없음") + "\n[헷갈린 카드]\n" + (uc.join("\n") || "없음")).slice(0, 3900);
+    const j = await rdPost({ question: "위 공부 기록을 보고 고1 학생한테 말하듯 반말 말고 친근한 존댓말로 정리해 줘. ① 강점 ② 약점(레슨 이름 콕 집어서, 왜 틀리는지) ③ 시험까지 남은 기간 공부 순서. 항목마다 2~3줄, 전체 12줄 이내.", context: ctx, history: [] });
+    if(!j.answer) throw new Error(j.error || "답을 못 받았어요");
+    road.coach = { ts: Date.now(), text: String(j.answer).slice(0, 2500) }; rdSave();
+  }catch(e){ pdfToast(String(e && e.message || e).replace(/^TypeError: Failed to fetch$/, "인터넷 연결을 확인해 주세요.")); }
+  rdCoachBusy = false; if(activeTab === "road" && rdScreen === "stats") renderRoad();
+}
+function rdBind(body, road){
+  const $ = id=> document.getElementById(id);
+  if($("rdNew")) $("rdNew").onclick = ()=>{ rdSetup = { step:0, src:"", files:[], sid:"", subj:"", title:"", exam:"", target:3, cal: rdYmd().slice(0, 7) }; rdScreen = "setup"; renderRoad(); window.scrollTo(0, 0); };
+  body.querySelectorAll("[data-rd-open]").forEach(b=> b.onclick = e=>{ if(e.target.closest("[data-rd-del]")) return; rdOpen(b.dataset.rdOpen); window.scrollTo(0, 0); });
+  body.querySelectorAll("[data-rd-del]").forEach(b=> b.onclick = ()=>{ const r = rdGet(b.dataset.rdDel); if(!r || !confirm("‘" + r.title + "’ 로드맵을 지울까요? 기록도 같이 지워져요.")) return; rdRoads = rdLoad().filter(x=> x.id !== r.id); rdSave(); renderRoad(); });
+  /* 만들기 단계 */
+  const S = rdSetup;
+  body.querySelectorAll("[data-rd-src]").forEach(b=> b.onclick = ()=>{ S.src = b.dataset.rdSrc; renderRoad(); });
+  const fi = $("rdFile"); if(fi) fi.onchange = ()=>{ S.files = S.files.concat([...fi.files]).slice(0, 20); renderRoad(); };
+  body.querySelectorAll("[data-rd-rm]").forEach(b=> b.onclick = ()=>{ S.files.splice(+b.dataset.rdRm, 1); renderRoad(); });
+  if($("rdSubjSel")) $("rdSubjSel").onchange = e=>{ S.subj = e.target.value; };
+  if($("rdName")) $("rdName").oninput = e=>{ S.title = e.target.value; };
+  body.querySelectorAll("[data-rd-sid]").forEach(b=> b.onclick = ()=>{ S.sid = b.dataset.rdSid; renderRoad(); });
+  if($("rdNext")) $("rdNext").onclick = ()=>{
+    if(S.step === 0){
+      const sc = rdSchedFor(S.src === "subj" ? S.sid : "", S.src === "file" ? S.subj : "");
+      if(!S.exam || dayDiff(S.exam) < 0){ const nd = sc[0] || null; S.exam = nd ? nd.date : rdAddDays(rdYmd(), 7); }
+      S.cal = S.exam.slice(0, 7);
+    }
+    S.step++; renderRoad(); window.scrollTo(0, 0);
+  };
+  body.querySelectorAll("[data-rd-day]").forEach(b=> b.onclick = ()=>{ S.exam = b.dataset.rdDay; S.cal = S.exam.slice(0, 7); renderRoad(); });
+  body.querySelectorAll("[data-rd-mon]").forEach(b=> b.onclick = ()=>{ const [y, m] = S.cal.split("-").map(Number), d = new Date(y, m - 1 + (+b.dataset.rdMon), 1); S.cal = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); renderRoad(); });
+  const gr = $("rdGrade");
+  const gset = v=>{ S.target = v; gr.value = v; const P = rdGradeParts(S), b = $("rdBig"); b.textContent = P.gr; b.style.setProperty("--gc", P.gc); b.style.setProperty("--gc2", P.gc2);
+    gr.style.setProperty("--p", (v * 25) + "%"); $("rdGline").innerHTML = P.line; body.querySelectorAll("[data-rd-g]").forEach(x=> x.classList.toggle("on", +x.dataset.rdG === v)); };
+  if(gr){ gr.oninput = ()=> gset(+gr.value); body.querySelectorAll("[data-rd-g]").forEach(x=> x.onclick = ()=> gset(+x.dataset.rdG)); }
+  if($("rdMake")) $("rdMake").onclick = rdCreate;
+  if($("rdRetry")) $("rdRetry").onclick = rdCreate;
+  if($("rdToList")) $("rdToList").onclick = ()=>{ rdGenErr = ""; rdScreen = rdSetup ? "setup" : "list"; renderRoad(); };
+  if($("rdGoPath")) $("rdGoPath").onclick = ()=>{ const id = rdGenRoad.id; rdGenRoad = null; rdOpen(id); };
+  /* 길 */
+  if($("rdStats")) $("rdStats").onclick = ()=>{ rdScreen = "stats"; renderRoad(); window.scrollTo(0, 0); };
+  body.querySelectorAll("[data-rd-guide]").forEach(b=> b.onclick = ()=>{ rdGuide = rdGuide === +b.dataset.rdGuide ? -1 : +b.dataset.rdGuide; rdPop = null; renderRoad(); });
+  body.querySelectorAll("[data-rd-node]").forEach(b=> b.onclick = e=>{ e.stopPropagation(); rdPop = rdPop === b.dataset.rdNode ? null : b.dataset.rdNode; const y = window.scrollY; renderRoad(); window.scrollTo(0, y); });
+  const findNode = key=> rdNodes(road).find(n=> rdKey(n) === key);
+  body.querySelectorAll("[data-rd-go]").forEach(b=> b.onclick = ()=>{ const n = findNode(b.dataset.rdGo); if(n){ rdPop = null; rdStart(road, n); } });
+  body.querySelectorAll("[data-rd-regen]").forEach(b=> b.onclick = ()=>{ const i = +b.dataset.rdRegen; road.lessons[i].st = "todo"; rdPop = null; rdSave(); renderRoad(); rdGenAll(road, null); });
+  body.querySelectorAll("[data-rd-skip]").forEach(b=> b.onclick = ()=>{ road.done[b.dataset.rdSkip] = true; rdPop = null; rdSave(); renderRoad(); });
+  if(rdScreen === "path") body.onclick = e=>{ if(rdPop && !e.target.closest(".rd-pop, .rd-node")){ rdPop = null; const y = window.scrollY; renderRoad(); window.scrollTo(0, y); } };
+  else body.onclick = null;
+  /* 분석 */
+  body.querySelectorAll("[data-rd-redo]").forEach(b=> b.onclick = ()=>{ const i = +b.dataset.rdRedo, n = rdNodes(road).find(x=> x.t === "L" && x.i === i); if(n) rdStart(road, n); });
+  if($("rdWrongAll")) $("rdWrongAll").onclick = ()=> rdStart(road, { t:"W", d:0 });
+  if($("rdUnkAll")) $("rdUnkAll").onclick = ()=> rdStart(road, { t:"C", d:1 });
+  if($("rdCoach")) $("rdCoach").onclick = ()=> rdCoach(road);
+}
+document.getElementById("rdBack").addEventListener("click", rdBack);
+
 async function filesToPages(files){
   const out = [];
   for(const f of files){
@@ -6818,7 +7756,7 @@ async function startSync(){
       const c = await cloudGet();
       if(c && c.updatedAt > (a.syncedAt || 0)){
         if(sameAsLocal(c.data)){ const b = acc(); b.syncedAt = c.updatedAt; setAcc(b); }
-        else if(!document.body.classList.contains("in-quiz") && !document.body.classList.contains("in-memo")){
+        else if(!document.body.classList.contains("in-quiz") && !document.body.classList.contains("in-memo") && !document.body.classList.contains("rd-focus")){
           const reset = applySnapshot(c.data);
           const b = acc(); b.syncedAt = c.updatedAt; b.dirty = reset; setAcc(b);
           if(reset){ try { await cloudPut(); } catch(e){} }
