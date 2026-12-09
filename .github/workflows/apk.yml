@@ -21,12 +21,13 @@ jobs:
       - name: Commit APK
         run: |
           mkdir -p download
-          cp android/app/build/outputs/apk/release/app-release.apk download/seoik.apk
+          cp android/app/build/outputs/apk/seoik/release/app-seoik-release.apk download/seoik.apk
+          cp android/app/build/outputs/apk/road/release/app-road-release.apk download/road.apk
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add download/seoik.apk
+          git add download/seoik.apk download/road.apk
           git commit -m "APK 빌드 [skip ci]" || exit 0
           git pull --rebase origin main
           git push origin HEAD:main
       - uses: actions/upload-artifact@v4
-        with: { name: seoik-apk, path: download/seoik.apk }
+        with: { name: apks, path: download/*.apk }

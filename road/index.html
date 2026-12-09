@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>공부 로드맵</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#FFC22E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="공부 로드맵">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" href="./icon-192.png">
+<script>
+  /* 홈 화면에서 앱으로 열렸으면 바로 로드맵으로 */
+  if (window.navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone)").matches)) location.replace("../?app=road");
+</script>
+<style>
+  :root{ --ink:#1D2B36; --soft:#5B6773; --line:#EADFC6; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; min-height:100vh; font-family:-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; color:var(--ink);
+    background:linear-gradient(180deg,#FFF3C4 0%,#FFF8E6 45%,#FFFDF7 100%); display:flex; justify-content:center; padding:max(28px, env(safe-area-inset-top)) 18px 40px; }
+  main{ width:100%; max-width:440px; text-align:center; }
+  .ic{ width:132px; height:132px; border-radius:30px; box-shadow:0 10px 0 #E9A21C, 0 18px 40px rgba(233,162,28,.35); margin:10px auto 18px; display:block; }
+  h1{ margin:0; font-size:30px; letter-spacing:-.03em; }
+  .sub{ margin:10px auto 22px; max-width:340px; color:var(--soft); font-size:15px; line-height:1.65; word-break:keep-all; }
+  .btn{ display:block; width:100%; border:0; border-radius:16px; padding:16px 12px; font-weight:800; font-size:17px; font-family:inherit; line-height:1.35; color:#fff; text-decoration:none; margin-top:14px; cursor:pointer; }
+  .go{ background:#58C141; box-shadow:0 5px 0 #3F9A2C; }
+  .apk{ background:#2F9CF0; box-shadow:0 5px 0 #1C77C0; }
+  .btn:active{ transform:translateY(4px); box-shadow:none; }
+  .btn small{ display:block; font-weight:600; font-size:12.5px; opacity:.9; margin-top:3px; }
+  .card{ text-align:left; background:#fff; border:2px solid var(--line); border-radius:18px; padding:14px 16px; margin-top:22px; font-size:14px; line-height:1.7; }
+  .card b{ font-size:15px; } .card ol{ margin:6px 0 0; padding-left:20px; }
+  .feat{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:22px; text-align:left; }
+  .feat div{ background:#fff; border:2px solid var(--line); border-radius:14px; padding:10px 12px; font-size:13px; line-height:1.5; color:var(--soft); }
+  .feat b{ display:block; color:var(--ink); font-size:14px; margin-bottom:2px; }
+  .back{ display:inline-block; margin-top:22px; color:var(--soft); font-size:13.5px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="ic" src="./icon-512.png" alt="">
+  <h1>공부 로드맵</h1>
+  <p class="sub">수업 자료나 과목을 고르고 시험 날짜·목표 성적만 정하면, 듀오링고처럼 하루씩 레슨·카드·문제 길을 깔아 줘요.</p>
+  <a class="btn go" href="../?app=road">바로 시작하기<small>웹에서 열기 · 아이패드·아이폰도 여기로</small></a>
+  <a class="btn apk" href="../download/road.apk" download>안드로이드 앱 받기 (APK)<small>서익닷컴 앱이랑 따로 설치돼요</small></a>
+  <div class="feat">
+    <div><b>📄 내 자료로</b>PDF·PPT·한글·사진을 올리면 AI가 레슨으로 나눠요</div>
+    <div><b>📅 시험 날짜·목표</b>달력에서 날짜, C~A+ 목표 성적</div>
+    <div><b>🃏 카드 + 문제</b>알아요/몰라요 카드, 바로 채점</div>
+    <div><b>📊 강점·약점</b>레슨별 정답률과 AI 코치</div>
+  </div>
+  <div class="card"><b>아이패드·아이폰에서 앱처럼 쓰기</b>
+    <ol><li>Safari에서 <b>바로 시작하기</b>를 눌러요.</li><li>공유 버튼 → <b>홈 화면에 추가</b>를 눌러요.</li><li>홈 화면에 생긴 <b>공부 로드맵</b> 아이콘으로 열면 돼요.</li></ol></div>
+  <a class="back" href="../">← 서익닷컴으로</a>
+</main>
+</body>
+</html>

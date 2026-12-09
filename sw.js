@@ -1,7 +1,7 @@
 /* Bump the version whenever an app-shell file changes. */
 "use strict";
 const CACHE_PREFIX = "seoik-app-";
-const CACHE_NAME = CACHE_PREFIX + "v102";
+const CACHE_NAME = CACHE_PREFIX + "v103";
 const BASE = new URL("./", self.location.href);
 const FILES = [
   "index.html",
@@ -38,7 +38,12 @@ const FILES = [
   "pwa.css",
   "icons/icon-192.png",
   "icons/icon-512.png",
-  "icons/apple-touch-icon.png"
+  "icons/apple-touch-icon.png",
+  "road/index.html",
+  "road/manifest.webmanifest",
+  "road/icon-192.png",
+  "road/icon-512.png",
+  "road/apple-touch-icon.png"
 ].map(path => new URL(path, BASE).href);
 const SHELL = new URL("index.html", BASE).href;
 

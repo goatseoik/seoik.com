@@ -3,11 +3,26 @@ android {
   namespace 'com.seoik.app'
   compileSdk 34
   defaultConfig {
-    applicationId 'com.seoik.app'
     minSdk 24
     targetSdk 34
-    versionCode 1
-    versionName '1.0'
+    versionCode 2
+    versionName '1.1'
+  }
+  buildFeatures { buildConfig true }
+  flavorDimensions 'app'
+  productFlavors {
+    seoik {
+      dimension 'app'
+      applicationId 'com.seoik.app'
+      buildConfigField 'String', 'HOME_URL', '"https://goatseoik.github.io/seoik.com/"'
+      resValue 'string', 'app_name', '서익닷컴'
+    }
+    road {
+      dimension 'app'
+      applicationId 'com.seoik.road'
+      buildConfigField 'String', 'HOME_URL', '"https://goatseoik.github.io/seoik.com/?app=road"'
+      resValue 'string', 'app_name', '공부 로드맵'
+    }
   }
   signingConfigs {
     rel { storeFile file('seoik.keystore'); storePassword 'seoik1234'; keyAlias 'seoik'; keyPassword 'seoik1234' }

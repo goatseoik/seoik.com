@@ -10,7 +10,7 @@ import android.webkit.*;
 import android.widget.Toast;
 
 public class MainActivity extends Activity {
-  private static final String HOME = "https://goatseoik.github.io/seoik.com/";
+  private static final String HOME = BuildConfig.HOME_URL;
   private static final int FILE_REQ = 7;
   private WebView web;
   private ValueCallback<Uri[]> fileCb;
@@ -67,5 +67,11 @@ public class MainActivity extends Activity {
     } else super.onActivityResult(req, res, data);
   }
   @Override protected void onSaveInstanceState(Bundle o) { super.onSaveInstanceState(o); web.saveState(o); }
-  @Override public void onBackPressed() { if (web.canGoBack()) web.goBack(); else super.onBackPressed(); }
+  /* 뒤로가기: 페이지 안의 처리(팝업 닫기·한 단계 뒤로)를 먼저 하고, 할 게 없으면 앱 종료 */
+  @Override public void onBackPressed() {
+    web.evaluateJavascript("(function(){try{return !!(window.__seoikBack && window.__seoikBack());}catch(e){return false;}})()", v -> {
+      if ("true".equals(v)) return;
+      if (web.canGoBack()) web.goBack(); else finish();
+    });
+  }
 }
