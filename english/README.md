@@ -33,4 +33,5 @@
 - 원문: `english/voca-2026-source.json` — 사진으로 받은 단어장 Day 05·06의 단어·뜻·예문과 Day 06 Q1 5문항(정답 포함).
 - 빌드: `python3 tools/build_english_voca.py` → `english/voca-2026.js` (`window.SEOIK_ENGLISH_VOCA`)
 - 구간(081~100 / 101~120 / 121~140)마다 뜻 고르기 · 단어 고르기 · 예문 빈칸 각 20문항 + Q1 모음 1세트.
+- 단어 개념노트: 구간별 노트 섹션(뜻을 보고 예문 속 단어 쓰기) + 같은 passage의 빈칸 세트(완료 기록용).
 - index.html에서 올림포스 세트 뒤에 붙이므로 기존 세트 번호(학습 기록)는 바뀌지 않는다.

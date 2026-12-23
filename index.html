@@ -2894,7 +2894,12 @@ Object.keys(window.SEOIK_EXAM2 || {}).forEach(sid=> attachExamPaper(FINAL_SUBJEC
     const offset = en.quiz.length;
     en.quiz.push(...vc.quiz); en.titles.push(...vc.titles);
     Object.entries(vc.topics).forEach(([i, v])=>{ en.topics[Number(i) + offset] = v; });
-    en.units.unshift(...vc.units.map(u=>({...u, indices: u.indices.map(i=>i + offset)})));   /* 영단어 단원을 목록 맨 위에 */
+    const vcUnits = vc.units.map(u=>({...u, indices: u.indices.map(i=>i + offset)}));
+    en.units.unshift(...vcUnits.filter(u=>!u.notebook));   /* 영단어 단원을 목록 맨 위에 */
+    const nbAt = en.units.findIndex(u=>u.notebook);
+    en.units.splice(nbAt < 0 ? en.units.length : nbAt, 0, ...vcUnits.filter(u=>u.notebook));
+    const nt = SUBJECT_NOTES.en_f;
+    if(nt){ nt.sub = "영단어 Day 05·06 + " + nt.sub; nt.sections.unshift(...vc.sections); }
   }
 }
 /* 시험별 묶음: final = 메인(지금 대비 중인 시험), mid = 지난 시험 · 왼쪽 메뉴 상단에서 선택 */
@@ -4690,7 +4695,7 @@ function setRowHTML(subject, globalIdx, showTag){
   const adv = isAdvanced(subject, globalIdx);
   const first = subject.quiz[globalIdx][0];
   if(first && first.cloze && SUBJECT_NOTES[subject.id] && SUBJECT_NOTES[subject.id].paired){
-    return '<i class="sr-bub'+(done?' on':'')+'"></i><span class="sr-main"><span class="sr-no">'+subject.quiz[globalIdx].length+'문장 · 영어+해석</span><span class="sr-title">'+escapeHtml(first.passage)+(/^\d/.test(first.passage)?'번':'')+' · 문장·해석 빈칸</span></span>';
+    return '<i class="sr-bub'+(done?' on':'')+'"></i><span class="sr-main"><span class="sr-no">'+subject.quiz[globalIdx].length+(first.kind==="vocab-cloze" ? '단어 · 뜻 보고 쓰기' : '문장 · 영어+해석')+'</span><span class="sr-title">'+escapeHtml(first.passage)+(/^\d/.test(first.passage)?'번':'')+(first.kind==="vocab-cloze" ? ' · 단어 빈칸' : ' · 문장·해석 빈칸')+'</span></span>';
   }
   return '<i class="sr-bub'+(done?' on':'')+'"></i><span class="sr-main"><span class="sr-no">SET '+(globalIdx+1)+(done?' · 완료':'')+'</span><span class="sr-title">'+escapeHtml(subject.titles[globalIdx])+'</span></span>'+
     (showTag ? '<span class="sr-tag '+(adv?'adv':'basic')+'">'+(adv?'심화':'기본')+'</span>' : '');
