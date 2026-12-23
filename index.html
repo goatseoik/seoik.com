@@ -2459,6 +2459,7 @@ body.in-memo .bottomnav, body.in-memo .term-bar, body.in-memo #zbFloat, body.in-
 <script src="./english/october-2026.js"></script>
 <script src="./english/textbook-2026.js"></script>
 <script src="./english/olympus-2026.js"></script>
+<script src="./english/voca-2026.js"></script>
 <script src="./math/data.js"></script>
 <script src="./math/exam-sets.js"></script>
 <script src="./math/final2.js"></script>
@@ -2884,6 +2885,16 @@ Object.keys(window.SEOIK_EXAM2 || {}).forEach(sid=> attachExamPaper(FINAL_SUBJEC
     en.units.splice(nbAt < 0 ? en.units.length : nbAt, 0, ...olUnits.filter(u=>u.notebook));
     const nt = SUBJECT_NOTES.en_f;
     if(nt){ nt.sub = "올림포스 독해의 기본2 10·11·12·14강 + " + nt.sub; nt.sections.unshift(...ol.sections); }
+  }
+}
+/* 영단어 Day 05·06: 올림포스 세트보다 뒤에 붙여 기존 세트 번호(학습 기록)가 그대로 유지되게 */
+{
+  const vc = window.SEOIK_ENGLISH_VOCA, en = FINAL_SUBJECTS.find(s=>s.id==="en_f");
+  if(vc && en){
+    const offset = en.quiz.length;
+    en.quiz.push(...vc.quiz); en.titles.push(...vc.titles);
+    Object.entries(vc.topics).forEach(([i, v])=>{ en.topics[Number(i) + offset] = v; });
+    en.units.unshift(...vc.units.map(u=>({...u, indices: u.indices.map(i=>i + offset)})));   /* 영단어 단원을 목록 맨 위에 */
   }
 }
 /* 시험별 묶음: final = 메인(지금 대비 중인 시험), mid = 지난 시험 · 왼쪽 메뉴 상단에서 선택 */

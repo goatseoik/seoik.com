@@ -27,3 +27,10 @@
 - 빌드: `python3 tools/build_english_olympus.py` → `english/olympus-2026.js` (`window.SEOIK_ENGLISH_OLYMPUS`)
 - 지문마다 주제·제목·요지·빈칸·어법·글의 순서(·문장 삽입) 문항, 지문별 영어/해석 빈칸 세트, 개념노트 섹션을 만든다.
 - index.html에서 교과서 세트 뒤에 붙이므로 기존 세트 번호(학습 기록)는 바뀌지 않는다.
+
+## 영단어 Day 05·06 (081~140)
+
+- 원문: `english/voca-2026-source.json` — 사진으로 받은 단어장 Day 05·06의 단어·뜻·예문과 Day 06 Q1 5문항(정답 포함).
+- 빌드: `python3 tools/build_english_voca.py` → `english/voca-2026.js` (`window.SEOIK_ENGLISH_VOCA`)
+- 구간(081~100 / 101~120 / 121~140)마다 뜻 고르기 · 단어 고르기 · 예문 빈칸 각 20문항 + Q1 모음 1세트.
+- index.html에서 올림포스 세트 뒤에 붙이므로 기존 세트 번호(학습 기록)는 바뀌지 않는다.
